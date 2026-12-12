@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>借阅</title>
+<h1>Web 与数据</h1><p id="stock"></p>
+<button disabled>借一本</button><output aria-live="polite"></output>
+<script>
+const button=document.querySelector('button');
+const message=document.querySelector('output');
+async function load(){
+  const res=await fetch('/books/1');
+  if(!res.ok)throw Error('读取失败');
+  const data=await res.json();
+  document.querySelector('#stock').textContent='可借 '+data.stock+' 本';
+  button.disabled=false;
+}
+button.onclick=async()=>{
+  button.disabled=true;
+  try{
+    const res=await fetch('/books/1/loans',{
+      method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({count:1})
+    });
+    message.textContent=res.ok?'已借出':res.status===409?'库存不足':'请求失败';
+    await load();
+  }catch{
+    message.textContent='网络异常，请刷新确认结果';
+  }
+};
+load().catch(()=>message.textContent='无法读取库存');
+</script></html>

@@ -1,0 +1,18 @@
+[
+  {
+    "model": "catalogue.book",
+    "pk": 1,
+    "fields": {
+      "title": "Web & 数据",
+      "stock": 2
+    }
+  },
+  {
+    "model": "catalogue.book",
+    "pk": 2,
+    "fields": {
+      "title": "Go 入门",
+      "stock": 0
+    }
+  }
+]

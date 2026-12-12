@@ -1,4 +1,46 @@
-# 后端框架与服务设计复习笔记
+# 服务端开发与测试实战笔记
+
+从一次图书查询出发，先给 Linux 和 Windows 准备服务，再处理一份离线借阅流水。然后用 Django 做页面、Flask 写请求规则、FastAPI 与 SQLAlchemy 实现持久化，最后用 Go 验收并发请求。每个目录自成一份实验。
+
+**先修与工具**　能读 HTTP 状态码，了解变量、函数和基本 SQL。第 1、2、6 章的运行环境分别列在章内。Python 章节推荐 3.13。在每个 Python 章节目录运行 `python -m venv .venv`，新终端先激活对应环境。PowerShell 使用 `.\.venv\Scripts\Activate.ps1`，Bash 使用 `source .venv/bin/activate`。也可直接用该目录内的 Python 可执行文件替代命令中的 python。练习环境、数据库与口令仅保留在本机。
+
+**选一条路线**　想先完成 API，可直接做第 4、5 章。想把服务器、网页和数据库连起来，先做第 1、3 章。排查并发库存就对照第 5、6 章的写入边界。
+
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/backend-engineering-review/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[系列目录](https://github.com/BuiltByChance/web-protocols-review)
+
+## 从单体站点到可自动验收的图书服务
+
+各章以对应的章节文件夹为工作目录。先预测结果，再运行示例。完成章末的改写任务后，用下方综合练习检验自己能否脱离原代码。
+
+| 章节 | 完成时能验证什么 | 验证范围 |
+| --- | --- | --- |
+| [01　从浏览器请求到 MySQL，搭好第一套查询站](practice/01-stack/README.md) | 把 Web 根目录、PHP 处理器、数据库连接和读权限逐层接通，凭返回码定位故障。 | 部分实测 |
+| [02　Perl 与 Python 核对借阅流水](practice/02-cli/README.md) | 从参数取得文件，逐行解析、按书号聚合，在格式错误时拒绝给出不完整的统计。 | 实测 |
+| [03　Django 从模型和迁移生成可点击的图书目录](practice/03-django/README.md) | 从空数据库建立列表和详情页，并确认命名路由、模板转义和 404 均按预期工作。 | 实测 |
+| [04　Flask 与 pytest 把借阅规则写成可以重复验证的 API](practice/04-flask/README.md) | 编写 GET 与 POST 视图，隔离每条测试的库存，验证失败请求不会意外扣减。 | 实测 |
+| [05　FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交](practice/05-fastapi/README.md) | 定义输入约束，原子扣减库存，失败时回滚，用浏览器确认刷新后仍能看到真实库存。 | 实测 |
+| [06　Go 用标准库写服务，验证 20 次并发借阅](practice/06-go/README.md) | 从模块、结构体和 Handler 写到并发验证，保证单进程内两本库存只会发放两次。 | 实测 |
+
+## 独立验收
+
+从空目录重写一个图书借阅服务，支持查库存、借一本和查询失败。库存初始为 2。给出业务函数测试、带数据库的接口测试和一次真实客户端验证。再同时发出多笔请求，记录成功次数与最终库存。
+
+<details>
+<summary>判断是否达标</summary>
+
+未知书应能与零库存区分。合法扣减使库存从 2 到 1 到 0，再借返回冲突，失败不新建借阅记录。关掉进程重启后若声称支持持久化，库存仍应为 0。20 个相互竞争的单本请求最多成功两次，不能出现负库存。若出现数据库忙，记录独立故障并处理，不把它伪装成库存不足。最后指出哪些操作依赖一把进程内锁，哪些由数据库保证。
+
+</details>
+
+## 怎样核对
+
+每章开头注明实际验证的环境和边界。章内可展开概念回顾和原始资料。示例使用练习数据，真实系统还需根据版本、权限、容量与部署环境核对。
+
+---
+
+以下保留原有的知识速查、离线自测与独立小实验。
+
+## 后端框架与服务设计复习笔记
 
 **8 章 · 66 个复习条目 · 66 道自测题 · 1 个可运行实验**
 
@@ -6,7 +48,7 @@
 
 [下载单文件离线手册](https://github.com/BuiltByChance/backend-engineering-review/raw/refs/heads/main/review.html)　·　[按词查找](index.md)　·　[闭卷自测](quiz.md)　·　[动手实验](lab/README.md)　·　[下载全卷 ZIP](https://github.com/BuiltByChance/backend-engineering-review/archive/refs/heads/main.zip)
 
-## 按问题选章
+### 按问题选章
 
 | 章节 | 先试着回答 | 条目 |
 | --- | --- | ---: |
@@ -19,17 +61,17 @@
 | [07　对象、SQL 与事务边界](notes/07-orm.md) | 把图书对象的库存改成零之后，其他数据库连接能立刻看到这个变化吗？ | 7 |
 | [08　从借阅规则到完整流程的测试](notes/08-tests.md) | 一次“借书成功”需要哪些证据，才能说明库存、借阅记录和页面状态相互一致？ | 9 |
 
-## 动手验证 · [最后一本书与重复申请](lab/README.md)
+### 动手验证 · [最后一本书与重复申请](lab/README.md)
 
 并发申请、回滚和重复请求都可在临时数据库里复现。下载仓库并解压，在仓库根目录运行 `python lab/demo.py`。只用 Python 3 标准库，建议使用 Python 3.10 或更高版本。
 
-## 分三轮复习
+### 分三轮复习
 
 1. **第一次阅读**　从目录中选一个不会回答的问题。读完一章，借助章末场景，把每个名词放回实际流程。
 2. **隔天复述**　做对应章节的[折叠自测](quiz.md)。从 HTTP 路由画到事务提交。给校验、并发控制、失败重试、日志和通知标注职责，并分别列出单元与集成测试。
 3. **一周后检验**　先做下方综合题，再运行实验。改一个输入，解释输出为何改变。
 
-### 通知服务失联时，能否把已经成功提交的借阅单也当作失败？
+#### 通知服务失联时，能否把已经成功提交的借阅单也当作失败？
 
 <details>
 <summary>查看一种可行的回答</summary>
@@ -38,16 +80,8 @@
 
 </details>
 
-## 离线与来源
+### 离线与来源
 
 把 `review.html` 下载到本地，用浏览器打开即可搜索、切换自测、标记掌握程度。进度仅保存在当前浏览器可用的本地存储中，换设备或移动文件后可能无法沿用。打开外部资料需要联网。
 
 每个条目都附有项目文档、标准、原始论文或维护团队的技术资料。示例用于说明工作机制，具体参数与默认行为请按使用版本核对。
-
-## Web 开发复习系列
-
-- [Web 基础与通信](https://github.com/BuiltByChance/web-protocols-review)　从点击收藏到服务器确认
-- [前端工程与渲染](https://github.com/BuiltByChance/frontend-engineering-review)　从源代码到一次界面更新
-- **后端框架与服务设计（本卷）**　一本书只能借给一个人
-- [数据库、消息与数据处理](https://github.com/BuiltByChance/data-systems-review)　数据库价格改了，页面怎么还没变
-- [云原生、运维与工程协作](https://github.com/BuiltByChance/cloud-native-devops-review)　一次提交怎样变成可恢复的服务
