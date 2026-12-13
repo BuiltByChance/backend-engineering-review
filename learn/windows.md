@@ -67,6 +67,25 @@ Where-Object 会逐个检查传来的对象。`$_` 是正检查的那一项，.N
 
 [PowerShell 端口信息](https://learn.microsoft.com/en-us/powershell/module/nettcpip/get-nettcpconnection)　·　[查看服务](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.management/get-service)
 
+## 换个情况，自己判断
+
+Windows 上双击 index.html 能显示标题。随后停止本机练习服务器，直接打开文件仍能看到标题。哪项判断成立？
+
+- **A**　标题能出现就证明对应端口还在监听
+- **B**　本地文件和 HTTP 是两条读取路径
+- **C**　停止服务器会自动移除原来的 HTML 文件
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** file 地址从磁盘读取，HTTP 地址需要进程来处理请求。两条路径应分别测试。
+
+**如果你选了 A**　打开磁盘文件没有经过那个端口。
+
+**如果你选了 C**　进程退出和磁盘文件的寿命分开，停止本例不删除网页。
+
+</details>
+
 ---
 
 **继续动手**　[从浏览器请求到 MySQL，搭好第一套查询站](../practice/01-stack/README.md)　·　[独立完成一道变式](../practice/01-stack/README.md#try-b0106)

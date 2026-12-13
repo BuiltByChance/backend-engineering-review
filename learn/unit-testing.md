@@ -58,6 +58,25 @@ type 得到值的实际类型。严格要求它是 int 后，重复运行应正�
 
 [Python 内置类型中的布尔值](https://docs.python.org/3/library/stdtypes.html#boolean-type-bool)　·　[Python 测试用例的基本结构](https://docs.python.org/3/library/unittest.html#basic-example)
 
+## 换个情况，自己判断
+
+要单元测试“库存为 2 时最多借 2 本”的函数，不想让网络与数据库改变结果。怎样准备输入？
+
+- **A**　必须先用浏览器登录并手动提交表单
+- **B**　用明确的库存和申请量直接调用规则函数
+- **C**　先连远端共享库存，再让其他人同时修改
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 准备固定输入，分别测试刚好够、差一本与超过上限。失败能定位到规则本身。
+
+**如果你选了 A**　那会引入许多无关步骤，无法单独判断这个函数的结果。
+
+**如果你选了 C**　共享数据会变化，出现错误时难以确认是不是业务规则导致。
+
+</details>
+
 ---
 
 **继续动手**　[Flask 与 pytest 把借阅规则写成可以重复验证的 API](../practice/04-flask/README.md)　·　[独立完成一道变式](../practice/04-flask/README.md#try-b0802)

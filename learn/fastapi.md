@@ -102,6 +102,25 @@ with TestClient(app) as client:
 
 [路径参数](https://fastapi.tiangolo.com/tutorial/path-params/)　·　[查询参数的校验](https://fastapi.tiangolo.com/tutorial/query-params-str-validations/)　·　[请求体模型](https://fastapi.tiangolo.com/tutorial/body/)　·　[字段约束](https://docs.pydantic.dev/latest/concepts/fields/)　·　[应用生命周期](https://fastapi.tiangolo.com/advanced/events/)
 
+## 换个情况，自己判断
+
+FastAPI 路由是 /books/{book&#95;id}。book&#95;id 标注为 int，详情开关 full 是普通布尔查询参数。请求 /books/7?full=true，函数通常得到什么？
+
+- **A**　整数 7 和布尔值 True
+- **B**　字符串 "7?full=true" 作为完整书号
+- **C**　必须先在请求正文里再传一次书号
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 路径段提供书号，问号后提供查询参数。框架依据声明做相应解析和校验。
+
+**如果你选了 B**　查询部分和路径分开，书号不会把问号后的内容一起收进来。
+
+**如果你选了 C**　这个签名已在路径声明书号，GET 的这两个输入来自路径与查询。
+
+</details>
+
 ---
 
 **继续动手**　[FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交](../practice/05-fastapi/README.md)　·　[独立完成一道变式](../practice/05-fastapi/README.md#try-b0504)

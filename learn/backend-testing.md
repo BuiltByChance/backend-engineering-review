@@ -61,6 +61,25 @@ client 是测试时使用的请求发送工具。它能把数据直接交给同�
 
 [Flask 测试客户端](https://flask.palletsprojects.com/en/stable/testing/)　·　[Python 断言语法](https://docs.python.org/3/reference/simple_stmts.html#the-assert-statement)
 
+## 换个情况，自己判断
+
+库存为 1，却申请借 2 本，接口按约定返回拒绝。要进一步证明这次拒绝没有留下错误副作用，还应核对什么？
+
+- **A**　只检查错误消息里有几个汉字
+- **B**　只确认接口进程还在运行
+- **C**　核对库存与借阅记录
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 状态码表达对调用者的答复，存储中的事实需要另外观察。拒绝后不能遗留半次扣减。
+
+**如果你选了 A**　提示可以完全正确，底层仍可能已修改库存。
+
+**如果你选了 B**　进程存活不能证明这一笔操作没有发生意外写入。
+
+</details>
+
 ---
 
 **继续动手**　[Flask 与 pytest 把借阅规则写成可以重复验证的 API](../practice/04-flask/README.md)　·　[独立完成一道变式](../practice/04-flask/README.md#try-b0801)

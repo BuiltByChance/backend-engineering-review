@@ -80,6 +80,25 @@ Windows 则在这份 Apache 的 bin 目录使用如下命令。
 
 [Apache 的 URL 映射](https://httpd.apache.org/docs/2.4/urlmapping.html)　·　[命令行选项](https://httpd.apache.org/docs/2.4/programs/httpd.html)　·　[环境变量](https://httpd.apache.org/docs/2.4/mod/mod_env.html)
 
+## 换个情况，自己判断
+
+Apache 的站点根目录里有 index.php。直接访问 /index.php 能运行，但只访问 / 时没有选到它。哪一处与这两个请求的差异最有关？
+
+- **A**　DirectoryIndex 的文件列表和生效范围
+- **B**　只改 PHP 里用来查询库存的 SQL
+- **C**　让客户端程序把数据库路径显示在页脚
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 请求目录时要决定使用哪个默认索引文件。显式指定文件时已经给出了文件名。
+
+**如果你选了 B**　明确请求同一脚本可以运行，当前优先检查目录地址怎样选文件。
+
+**如果你选了 C**　路径说明不会修改 Apache 对目录请求的默认文件选择。
+
+</details>
+
 ---
 
 **继续动手**　[从浏览器请求到 MySQL，搭好第一套查询站](../practice/01-stack/README.md)　·　[独立完成一道变式](../practice/01-stack/README.md#try-b0107)

@@ -63,6 +63,25 @@ Linux 上很多文件系统区分大小写，Index.html 与 index.html 可能是
 
 [Ubuntu 命令行入门](https://ubuntu.com/tutorials/command-line-for-beginners)　·　[ss 的监听信息](https://man7.org/linux/man-pages/man8/ss.8.html)　·　[systemctl 手册](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html)
 
+## 换个情况，自己判断
+
+在 Linux 的练习目录启动本机文件服务，第一窗口一直没有新提示符。如何确认它是在等请求还是已经失败？
+
+- **A**　只要没有新的提示符就算程序出错
+- **B**　只看 index.html 的修改日期
+- **C**　另开窗口请求服务并核对日志
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 前台进程正常运行时也会一直占用终端。请求、响应和同一时刻的访问记录能互相印证。
+
+**如果你选了 A**　等下一条请求正是前台服务常见的运行状态。
+
+**如果你选了 B**　文件存在并不证明现在有进程监听。日期也不能告诉你谁处理了请求。
+
+</details>
+
 ---
 
 **继续动手**　[从浏览器请求到 MySQL，搭好第一套查询站](../practice/01-stack/README.md)　·　[独立完成一道变式](../practice/01-stack/README.md#try-b0105)

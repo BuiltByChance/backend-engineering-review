@@ -92,6 +92,25 @@ die "bad row $.\n" unless defined $qty;
 
 [Perl 入门](https://perldoc.perl.org/perlintro)　·　[循环和条件](https://perldoc.perl.org/perlsyn)　·　[split](https://perldoc.perl.org/functions/split)　·　[正则表达式](https://perldoc.perl.org/perlre)
 
+## 换个情况，自己判断
+
+Perl 已有 my @titles = ("Web", "Go")。只想打印第二个标题，表达式怎么写？
+
+- **A**　$titles&#91;2&#93;
+- **B**　$titles{"Go"}
+- **C**　$titles&#91;1&#93;
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 位置从 0 开始。读取一个成员得到标量，所以在这一项前写美元符号。
+
+**如果你选了 A**　这是第三个位置，当前数组只有两项。
+
+**如果你选了 B**　花括号是按哈希键取值的读法，此处给出的是有序数组。
+
+</details>
+
 ---
 
 **继续动手**　[Perl 与 Python 核对借阅流水](../practice/02-cli/README.md)　·　[独立完成一道变式](../practice/02-cli/README.md#try-b0110)

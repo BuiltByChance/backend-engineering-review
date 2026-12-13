@@ -65,6 +65,25 @@ expect(page.locator("output")).to_have_text("库存不足")
 
 [Playwright Python 定位器](https://playwright.dev/python/docs/locators)　·　[页面断言](https://playwright.dev/python/docs/test-assertions)　·　[等候响应](https://playwright.dev/python/docs/network#network-events)
 
+## 换个情况，自己判断
+
+端到端测试点完借阅按钮，屏幕库存从 2 变成 1。为什么还要重新加载页面再核对？
+
+- **A**　刷新能代替所有底层规则和并发测试
+- **B**　对照临时显示与重新读取的库存
+- **C**　刷新能自动把所有未发送的请求补交成功
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 页面可能先乐观修改显示。重新从可靠数据源取得结果，能发现请求失败或没有保存等问题。
+
+**如果你选了 A**　这一条用户路径只能覆盖这次输入和当前时序。其他边界还需要单独验证。
+
+**如果你选了 C**　普通刷新没有这种承诺，还可能中断正在进行的操作。
+
+</details>
+
 ---
 
 **继续动手**　[FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交](../practice/05-fastapi/README.md)　·　[独立完成一道变式](../practice/05-fastapi/README.md#try-b0806)

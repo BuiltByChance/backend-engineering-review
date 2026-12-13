@@ -106,6 +106,25 @@ for attempt in range(3):
 
 [Flask 请求的处理次序](https://flask.palletsprojects.com/en/stable/lifecycle/)　·　[应用工厂](https://flask.palletsprojects.com/en/stable/patterns/appfactories/)
 
+## 换个情况，自己判断
+
+Flask 书表是 {1: 2, 2: 0}。GET /books/2 应显示零库存，GET /books/9 才显示没有这本书。怎样写存在性判断？
+
+- **A**　if book&#95;id &gt; 0
+- **B**　if book&#95;id not in books
+- **C**　if not books.get(book&#95;id)
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** in 直接检查键。书号 2 存在，随后读取它的值才得到零。
+
+**如果你选了 A**　是否合法的正整数与是否存在这本书并不是同一件事，2 和 9 都满足大于零。
+
+**如果你选了 C**　0 和查不到时默认得到的 None 都会被当作假，容易把已借完误作不存在。
+
+</details>
+
 ---
 
 **继续动手**　[Flask 与 pytest 把借阅规则写成可以重复验证的 API](../practice/04-flask/README.md)　·　[独立完成一道变式](../practice/04-flask/README.md#try-b0503)

@@ -61,6 +61,25 @@ tmp_path 是 pytest 提供的临时目录对象，每个测试有自己的一份
 
 [FastAPI 测试](https://fastapi.tiangolo.com/tutorial/testing/)　·　[pytest 临时目录](https://docs.pytest.org/en/stable/how-to/tmp_path.html)　·　[临时替换](https://docs.pytest.org/en/stable/how-to/monkeypatch.html)
 
+## 换个情况，自己判断
+
+写入接口说成功。同一连接能查到记录，独立连接却查不到。想测出漏提交的问题，应怎样验收？
+
+- **A**　沿用写入事务再查一次就足够
+- **B**　请求结束后用新连接查同一库
+- **C**　换成另一个全新的内存数据库再查
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 在合适的隔离设置下，新事务可验证先前修改是否已经成功提交。先确认不是两个不同内存库。
+
+**如果你选了 A**　同一个事务通常能看自己的未提交改动，容易给出假成功。
+
+**如果你选了 C**　不同数据库本来就没有相同记录，这不能单独证明上一笔没有提交。
+
+</details>
+
 ---
 
 **继续动手**　[FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交](../practice/05-fastapi/README.md)　·　[独立完成一道变式](../practice/05-fastapi/README.md#try-b0805)

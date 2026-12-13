@@ -87,6 +87,25 @@ SELECT stock FROM shelf WHERE id = 1;
 
 [连接服务器](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/connecting.html)　·　[建表](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/creating-tables.html)　·　[临时表](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/create-temporary-table.html)　·　[事务开始、提交与回滚](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/commit.html)
 
+## 换个情况，自己判断
+
+MySQL 的 InnoDB 表中初始库存为 2。显式开始事务，扣 1，当前会话看到 1，随后 ROLLBACK。没有并发改动，再查库存是多少？
+
+- **A**　0
+- **B**　2
+- **C**　1
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 同一事务能看到自己的暂时修改。回滚撤销尚未提交的扣减，恢复原来的 2。
+
+**如果你选了 A**　ROLLBACK 不是再扣一次，它撤回的是这次事务的修改。
+
+**如果你选了 C**　看到修改后的查询结果并不等于已经提交。
+
+</details>
+
 ---
 
 **继续动手**　[从浏览器请求到 MySQL，搭好第一套查询站](../practice/01-stack/README.md)　·　[独立完成一道变式](../practice/01-stack/README.md#try-b0108)

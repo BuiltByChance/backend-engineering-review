@@ -75,6 +75,25 @@ php -S 127.0.0.1:8380 -t public
 
 [Windows 上的 Apache](https://httpd.apache.org/docs/2.4/platform/windows.html)　·　[PHP 的 Windows Apache 指南](https://www.php.net/manual/en/install.windows.apache2.php)　·　[PowerShell 环境变量](https://learn.microsoft.com/en-us/powershell/module/microsoft.powershell.core/about/about_environment_variables)
 
+## 换个情况，自己判断
+
+WAMP 的同一段 PHP 在命令行能使用数据库扩展，经 Apache 运行却报缺少驱动。应先对照什么？
+
+- **A**　认为命令行安装了驱动就必定适用于所有进程
+- **B**　只对照浏览器的两个标签页名称
+- **C**　两个运行环境实际读取的配置和扩展清单
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 命令行与服务器可能加载不同的 PHP 配置或版本。要在各自环境中观察，诊断信息应留在本机。
+
+**如果你选了 A**　机器上有文件不等于每个 PHP 实例都已载入这个扩展。
+
+**如果你选了 B**　浏览器标签不决定后端启用了哪些扩展。
+
+</details>
+
 ---
 
 **继续动手**　[从浏览器请求到 MySQL，搭好第一套查询站](../practice/01-stack/README.md)　·　[独立完成一道变式](../practice/01-stack/README.md#try-b0104)

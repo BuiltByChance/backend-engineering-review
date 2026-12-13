@@ -78,6 +78,25 @@ with make_server("127.0.0.1", 8380, app) as server:
 
 [WSGI 调用约定](https://peps.python.org/pep-3333/)　·　[ASGI 消息与生命周期](https://asgi.readthedocs.io/en/latest/specs/main.html)
 
+## 换个情况，自己判断
+
+定义了 Python 函数 show(book&#95;id)，直接调用能给出库存。访问 /books/1 仍返回路由未找到，最缺哪层联系？
+
+- **A**　让所有函数都改名为 index
+- **B**　把函数体移到文件最后一行就一定能匹配
+- **C**　把请求方法和路径规则登记到对应处理函数
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 框架需要知道哪类请求交给哪个函数，以及书号从路径的哪一段取出。
+
+**如果你选了 A**　同名无法描述多个路径所需的映射关系。
+
+**如果你选了 B**　定义顺序可能影响程序，但函数能被 Python 调用不代表已有 Web 路由。
+
+</details>
+
 ---
 
 **继续动手**　[Django 从模型和迁移生成可点击的图书目录](../practice/03-django/README.md)　·　[独立完成一道变式](../practice/03-django/README.md#try-b0501)

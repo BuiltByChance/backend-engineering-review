@@ -99,6 +99,25 @@ if ($book === null) {
 
 [PHP 变量](https://www.php.net/manual/en/language.variables.basics.php)　·　[数组与键](https://www.php.net/manual/en/language.types.array.php)　·　[筛选输入](https://www.php.net/manual/en/function.filter-input.php)　·　[内置开发服务器](https://www.php.net/manual/en/features.commandline.webserver.php)
 
+## 换个情况，自己判断
+
+访问 /index.php?id=7，代码用 $&#95;GET&#91;"book"&#93; ?? "1" 选择书号。为什么读到了 1？
+
+- **A**　PHP 只能接收数字 1 作为查询值
+- **B**　参数名不一致，缺少 book 时用备用值
+- **C**　浏览器把第一条查询参数的值统一改成了 1
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 问号后面的名字是 id。代码查找 book，不存在就由 ?? 采用右边的字符串。
+
+**如果你选了 A**　查询可以传来其他数字形式的文本，问题在查找的键不同。
+
+**如果你选了 C**　发来的值仍为 7。1 来自程序自己设定的备用值。
+
+</details>
+
 ---
 
 **继续动手**　[从浏览器请求到 MySQL，搭好第一套查询站](../practice/01-stack/README.md)　·　[独立完成一道变式](../practice/01-stack/README.md#try-b0109)

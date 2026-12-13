@@ -118,6 +118,25 @@ request.GET 存放问号后解析到的参数。拿到的 1 是文字，所以�
 
 [路径与视图](https://docs.djangoproject.com/en/5.2/intro/tutorial01/)　·　[数据模型与交互查询](https://docs.djangoproject.com/en/5.2/intro/tutorial02/)　·　[模板与快捷函数](https://docs.djangoproject.com/en/5.2/intro/tutorial03/)　·　[查询集](https://docs.djangoproject.com/en/5.2/topics/db/queries/)
 
+## 换个情况，自己判断
+
+Django 模型增加了一个字段，代码检查通过。访问页面却报数据库缺列。哪条路径能让新字段真正进入目标库？
+
+- **A**　只在模板中把字段名从小写换成大写
+- **B**　检查生成的迁移，并确认已对这个练习库应用迁移
+- **C**　只让 Python 解释器重新加载 models.py
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 模型声明描述想要的结构。迁移文件记录怎样改变结构，应用后目标数据库才得到相应列。
+
+**如果你选了 A**　模板负责显示数据，不会自动修改数据库表。
+
+**如果你选了 C**　重新读源码让程序知道了新字段，目标数据库仍要完成相应的结构变更。
+
+</details>
+
 ---
 
 **继续动手**　[Django 从模型和迁移生成可点击的图书目录](../practice/03-django/README.md)　·　[独立完成一道变式](../practice/03-django/README.md#try-b0502)

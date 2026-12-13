@@ -101,6 +101,25 @@ if __name__ == "__main__":
 
 [控制流程与函数](https://docs.python.org/3/tutorial/controlflow.html)　·　[列表与字典](https://docs.python.org/3/tutorial/datastructures.html)　·　[文件与输入输出](https://docs.python.org/3/tutorial/inputoutput.html)
 
+## 换个情况，自己判断
+
+Python 把文件中的 "2" 和 "3" 直接相加，为什么看不到预期的五本？
+
+- **A**　把文件后缀从 txt 换成 csv 就会自动得到整数
+- **B**　只需要在结果外再加一对双引号
+- **C**　两项都是字符串，应验证内容并转成整数后再加
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 C。** 两个字符串的加法是连接，得到 "23"。先做 int 转换，再求和才是数量运算。
+
+**如果你选了 A**　普通文本切分得到的字段仍可能是字符串，类型取决于读取和转换方式。
+
+**如果你选了 B**　多一层文字表示不会把连接变成加法。
+
+</details>
+
 ---
 
 **继续动手**　[Perl 与 Python 核对借阅流水](../practice/02-cli/README.md)　·　[独立完成一道变式](../practice/02-cli/README.md#try-b0111)

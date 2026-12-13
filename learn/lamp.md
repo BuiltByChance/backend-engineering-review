@@ -82,6 +82,25 @@ export 让之后启动的子进程也能得到这些环境变量。DSN 是如何
 
 [Ubuntu 的 Apache 设置](https://documentation.ubuntu.com/server/how-to/web-services/install-apache2/)　·　[PDO MySQL 连接说明](https://www.php.net/manual/en/ref.pdo-mysql.connection.php)　·　[Apache 进程环境](https://httpd.apache.org/docs/2.4/mod/mod_env.html)
 
+## 换个情况，自己判断
+
+LAMP 里的 Linux 和 Apache 都正常，静态首页能读，简单 PHP 页面也会输出时间。只有数据库查书页报连接错误，应把检查重点放哪里？
+
+- **A**　浏览器端的样式与字符编码
+- **B**　PHP 到数据库的连接
+- **C**　Apache 的首页文件选择顺序
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 已证实静态文件和简单脚本能运行。失败位置在 PHP 尝试和数据库建立联系的阶段。
+
+**如果你选了 A**　显示样式无法建立数据库连接，也不解释服务端的连接错误。
+
+**如果你选了 C**　静态首页与 PHP 入口均已能运行。默认首页次序无法解释查书页的连接错误。
+
+</details>
+
 ---
 
 **继续动手**　[从浏览器请求到 MySQL，搭好第一套查询站](../practice/01-stack/README.md)　·　[独立完成一道变式](../practice/01-stack/README.md#try-b0103)

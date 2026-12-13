@@ -112,6 +112,25 @@ RETURNING stock;
 
 [ORM 从建表到查询](https://docs.sqlalchemy.org/en/20/orm/quickstart.html)　·　[UPDATE 和 RETURNING](https://docs.sqlalchemy.org/en/20/tutorial/data_update.html)　·　[事务管理](https://docs.sqlalchemy.org/en/20/orm/session_transaction.html)
 
+## 换个情况，自己判断
+
+SQLAlchemy 的 Session 已经 flush 了扣库存操作，登记借阅时出错，随后同一事务回滚。初始 2 本，扣了 1 本，最终如何？
+
+- **A**　扣掉两本，因为回滚会重放上次 SQL
+- **B**　仍有 2 本，flush 后尚未提交，能够回滚
+- **C**　只剩 1 本，flush 之后绝对无法撤销
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** flush 可以把变更发送到数据库，但没有独立提交。两项在同一个可回滚事务里，前一步可以一起撤回。
+
+**如果你选了 A**　回滚撤销这批修改，不是在原有库存上再次执行扣减。
+
+**如果你选了 C**　把同步待处理语句和最终提交混在了一起。
+
+</details>
+
 ---
 
 **继续动手**　[FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交](../practice/05-fastapi/README.md)　·　[独立完成一道变式](../practice/05-fastapi/README.md#try-b0704)

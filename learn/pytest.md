@@ -77,6 +77,25 @@ def test_fresh(shelf):
 
 [第一次运行 pytest](https://docs.pytest.org/en/stable/getting-started.html)　·　[参数化](https://docs.pytest.org/en/stable/how-to/parametrize.html)
 
+## 换个情况，自己判断
+
+两条 pytest 测试单独运行都通过，合起来第二条看到第一条扣过的库存。怎样避免顺序影响？
+
+- **A**　每个用例都用独立的初始库存
+- **B**　让整个测试会话共用一份可变字典并且不重置
+- **C**　让两条测试永远按同一顺序运行
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 每次准备一份新的可变数据，两个用例可以按任意次序执行。
+
+**如果你选了 B**　共用对象正是当前污染来源，仍然会把修改带到下一条用例。
+
+**如果你选了 C**　固定顺序只是掩盖共享状态，没恢复第二条假设的初始库存。
+
+</details>
+
 ---
 
 **继续动手**　[Flask 与 pytest 把借阅规则写成可以重复验证的 API](../practice/04-flask/README.md)　·　[独立完成一道变式](../practice/04-flask/README.md#try-b0804)

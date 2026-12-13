@@ -120,6 +120,25 @@ func main() {
 
 [Go 安装与第一个程序](https://go.dev/doc/tutorial/getting-started)　·　[映射与第二个返回值](https://go.dev/tour/moretypes/22)　·　[指针接收者](https://go.dev/tour/methods/4)　·　[Mutex](https://pkg.go.dev/sync#Mutex)　·　[httptest](https://pkg.go.dev/net/http/httptest)
 
+## 换个情况，自己判断
+
+Go 服务剩最后一本书，两次请求同时到达。只分别给“读取库存”和“写回库存”加锁，中间松开，会有什么风险？
+
+- **A**　读写各锁一次就一定能保证完整业务不超借
+- **B**　两边都可能先读到 1，随后都答复借阅成功
+- **C**　只要最终库存数字是 0，就证明只借出了一本
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 B。** 判断和扣减需要作为共同的临界操作协调。单独保护读写还会留下两次操作中间的空隙。
+
+**如果你选了 A**　每次访问都互斥，不等于整个检查和改动过程不可交错。
+
+**如果你选了 C**　两个请求可能都把 1 改成 0。还要核对成功记录总数。
+
+</details>
+
 ---
 
 **继续动手**　[Go 用标准库写服务，验证 20 次并发借阅](../practice/06-go/README.md)　·　[独立完成一道变式](../practice/06-go/README.md#try-b0505)

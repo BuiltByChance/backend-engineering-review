@@ -75,6 +75,25 @@ python -m http.server 8388 --bind 127.0.0.1
 
 [服务端编程入门](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Server-side/First_steps/Introduction)　·　[本机文件服务](https://docs.python.org/3/library/http.server.html)
 
+## 换个情况，自己判断
+
+浏览器收到了应用返回的正常书名，但显示的数量和数据库原始记录不一样。想找到数字在哪一步变了，应收集哪组证据？
+
+- **A**　同一书号的数据库行、响应和页面
+- **B**　三本不同书各查一次，分别记录各自价格
+- **C**　只记页面的背景色和浏览器名称
+
+<details>
+<summary>选好了，再看每种说法的理由</summary>
+
+**选 A。** 把同一条数据经过各层时的值排在一起，就能找出首次出现差异的地方。
+
+**如果你选了 B**　书号和字段都变了，差异可能只是输入不同，不能定位跨层转换。
+
+**如果你选了 C**　这些信息无法回答服务端究竟交出了哪个数量。
+
+</details>
+
 ---
 
 **继续动手**　[从浏览器请求到 MySQL，搭好第一套查询站](../practice/01-stack/README.md)　·　[独立完成一道变式](../practice/01-stack/README.md#try-b0102)
