@@ -8,7 +8,9 @@
 
 ## 单体架构（Monolithic Architecture）
 
-**实战讲解**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0101)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0101)
+**第一次学**　[单体架构里把代码拆成多个文件，为什么还是一个应用](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/monolith.md)
+
+**边做边看**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0101)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0101)
 
 把多个业务模块放在同一个应用中，作为一个整体构建和发布。模块之间可以通过进程内函数调用协作，代码仍然可以分层。
 
@@ -24,7 +26,9 @@
 
 ## Web 技术栈（Technology Stack）
 
-**实战讲解**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0102)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0102)
+**第一次学**　[Web 技术栈里的每一层在一次查书时做了什么](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/web-stack.md)
+
+**边做边看**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0102)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0102)
 
 技术栈指实现和运行一套应用所组合的技术。可以沿请求依次标出操作系统、Web 服务器、应用语言或运行环境、数据存储的职责。
 
@@ -40,7 +44,9 @@
 
 ## LAMP
 
-**实战讲解**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0103)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0103)
+**第一次学**　[LAMP 怎样把 Linux、Apache、MySQL 和 PHP 接成一个查书站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/lamp.md)
+
+**边做边看**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0103)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0103)
 
 经典组合由 Linux、Apache、MySQL 和 PHP 构成。Apache 接入 HTTP，PHP 执行业务逻辑，MySQL 保存结构化数据，Linux 提供运行环境。
 
@@ -56,7 +62,9 @@
 
 ## WAMP
 
-**实战讲解**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0104)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0104)
+**第一次学**　[WAMP 在 Windows 上，为什么终端能查书，换成 Apache 就失败](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/wamp.md)
+
+**边做边看**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0104)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0104)
 
 把 Windows 用作主机操作系统，搭配 Apache、MySQL 和 PHP。Wampserver 是把这些组件及其管理工具集成在一起的一种发行包。
 
@@ -72,7 +80,9 @@
 
 ## Linux
 
-**实战讲解**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0105)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0105)
+**第一次学**　[Linux 上怎样从一个目录启动服务，再确认哪个程序在回答](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/linux.md)
+
+**边做边看**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0105)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0105)
 
 Linux 内核管理进程、内存和设备。服务器发行版在此基础上提供用户空间工具，应用和数据库进程共同使用主机资源。
 
@@ -88,7 +98,9 @@ Linux 内核管理进程、内存和设备。服务器发行版在此基础上�
 
 ## Windows
 
-**实战讲解**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0106)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0106)
+**第一次学**　[Windows 上让一份网页可访问，应该看文件、进程还是服务](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/windows.md)
+
+**边做边看**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0106)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0106)
 
 Windows 可以通过服务控制管理器管理后台程序。服务可配置为随系统启动，并在指定账户下运行，无须保持交互式桌面会话。
 
@@ -104,7 +116,9 @@ Windows 可以通过服务控制管理器管理后台程序。服务可配置为
 
 ## Apache HTTP Server（Apache Web Server）
 
-**实战讲解**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0107)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0107)
+**第一次学**　[Apache HTTP Server 怎样从一个网址找到 index.php](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/apache-httpd.md)
+
+**边做边看**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0107)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0107)
 
 Web 服务器先按地址和端口确定一组候选虚拟主机，再根据请求主机名匹配站点。站点可以配置不同的文档根目录或处理程序。
 
@@ -120,7 +134,9 @@ Web 服务器先按地址和端口确定一组候选虚拟主机，再根据请�
 
 ## MySQL
 
-**实战讲解**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0108)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0108)
+**第一次学**　[MySQL 从登录、建表、查询走到第一次事务回滚](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/mysql.md)
+
+**边做边看**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0108)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0108)
 
 关系数据库通过 SQL 操作表。使用 InnoDB 时，可把多条数据修改放进同一个显式事务，再选择整体提交或回滚。
 
@@ -136,7 +152,9 @@ Web 服务器先按地址和端口确定一组候选虚拟主机，再根据请�
 
 ## PHP
 
-**实战讲解**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0109)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0109)
+**第一次学**　[PHP 怎样把网址里的书号换成浏览器看得见的标题](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/php.md)
+
+**边做边看**　[08.01　从浏览器请求到 MySQL，搭好第一套查询站](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#learn-b0109)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/01-stack/README.md#try-b0109)
 
 PHP 可在服务器端执行嵌入模板的代码，将表达式结果与模板文本组合成响应。配置正确时，浏览器收到的是输出内容。
 
@@ -152,7 +170,9 @@ PHP 可在服务器端执行嵌入模板的代码，将表达式结果与模板�
 
 ## Perl
 
-**实战讲解**　[08.02　Perl 与 Python 核对借阅流水](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/02-cli/README.md#learn-b0110)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/02-cli/README.md#try-b0110)
+**第一次学**　[Perl 变量前的 $、@、% 怎样带你读懂一份借阅报表](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/perl.md)
+
+**边做边看**　[08.02　Perl 与 Python 核对借阅流水](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/02-cli/README.md#learn-b0110)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/02-cli/README.md#try-b0110)
 
 Perl 是通用脚本语言，常用于处理文本和维护早期 Web 应用。命令行选项 `-n` 可以为输入逐行建立循环，`-e` 指定待执行的代码。
 
@@ -168,7 +188,9 @@ Perl 是通用脚本语言，常用于处理文本和维护早期 Web 应用。�
 
 ## Python
 
-**实战讲解**　[08.02　Perl 与 Python 核对借阅流水](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/02-cli/README.md#learn-b0111)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/02-cli/README.md#try-b0111)
+**第一次学**　[Python 从一行 print 写到能读文件的借阅统计](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/python.md)
+
+**边做边看**　[08.02　Perl 与 Python 核对借阅流水](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/02-cli/README.md#learn-b0111)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/02-cli/README.md#try-b0111)
 
 Python 用模块组织可复用函数和类型。把业务计算写进独立模块，可供 Web 请求处理器和定时任务共同调用。
 

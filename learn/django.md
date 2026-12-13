@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/03-django/README.md)　·　[独立练习](../practice/03-django/README.md#try-b0502)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[类、对象、虚拟环境和依赖安装](basics/python-env.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)　·　[表、行、键、查询和聚合](basics/sql.md)　·　[标签、样式、DOM 和点击事件](basics/page.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[类、对象、虚拟环境和依赖安装](basics/python-env.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)　·　[表、行、键、查询和聚合](basics/sql.md)　·　[标签、样式、DOM 和点击事件](basics/page.md)
 
 **需要时回看**　[Python Web 框架](python-web.md)　·　[Python](python.md)　·　[Flask](flask.md)
 

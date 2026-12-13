@@ -2,7 +2,9 @@
 
 从自己电脑启动一个程序开始。读者请求一本书，跟着它走过路由、处理函数、数据和测试。
 
-**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　Web 技术栈里的每一层在一次查书时做了什么](learn/web-stack.md)　·　[全部 22 篇讲解](learn/README.md)
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[看懂术语和符号](learn/basics/symbols.md)　·　[逐步看](learn/walk.md)　·　[第 1 篇　Web 技术栈里的每一层在一次查书时做了什么](learn/web-stack.md)　·　[全部 22 篇讲解](learn/README.md)
+
+**短路线**　[把一次查书写成接口](learn/README.md)　让 Flask 返回一本书，换成不存在的编号，解释为什么进入另一条路径。
 
 从一次图书查询出发，先给 Linux 和 Windows 准备服务，再处理一份离线借阅流水。然后用 Django 做页面、Flask 写请求规则、FastAPI 与 SQLAlchemy 实现持久化，最后用 Go 验收并发请求。每个目录自成一份实验。
 

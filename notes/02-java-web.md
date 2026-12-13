@@ -8,7 +8,9 @@
 
 ## Java
 
-**实战讲解**　[09.01　Java 与 JUnit 先把借阅规则写成可执行的约定](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/01-java/README.md#learn-b0201)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/01-java/README.md#try-b0201)
+**第一次学**　[Java 给借书写一条规则，弄懂参数、返回值和异常究竟走向哪里](https://github.com/BuiltByChance/java-spring-practice/blob/main/learn/java.md)
+
+**边做边看**　[09.01　Java 与 JUnit 先把借阅规则写成可执行的约定](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/01-java/README.md#learn-b0201)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/01-java/README.md#try-b0201)
 
 Java 是静态类型编程语言，也有配套的开发和运行平台。常规构建中，编译器将源文件编译为字节码，兼容的 Java 虚拟机负责执行。
 
@@ -24,7 +26,9 @@ Java 是静态类型编程语言，也有配套的开发和运行平台。常规
 
 ## J2EE（Java 2 Platform, Enterprise Edition）
 
-**实战讲解**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0202)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0202)
+**第一次学**　[J2EE、Java EE、Jakarta EE 与 Tomcat 的名字分别说明什么](https://github.com/BuiltByChance/java-spring-practice/blob/main/learn/j2ee.md)
+
+**边做边看**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0202)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0202)
 
 J2EE 是 Java 企业平台的历史名称，后续演变为 Java EE 和 Jakarta EE。平台规定 Web 组件等标准，由兼容的服务器或容器实现。
 
@@ -40,7 +44,9 @@ J2EE 是 Java 企业平台的历史名称，后续演变为 Java EE 和 Jakarta 
 
 ## Servlet 与 Web 容器（Servlet Container）
 
-**实战讲解**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0203)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0203)
+**第一次学**　[Servlet 的 doGet 没人调用，浏览器为什么却拿到了书号](https://github.com/BuiltByChance/java-spring-practice/blob/main/learn/servlet.md)
+
+**边做边看**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0203)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0203)
 
 Servlet 是处理请求、构造响应的服务器端 Java 组件。Web 容器管理组件生命周期，将匹配 URL 的请求交给相应组件处理。
 
@@ -56,7 +62,9 @@ Servlet 是处理请求、构造响应的服务器端 Java 组件。Web 容器�
 
 ## 后端渲染（服务端渲染，SSR）
 
-**实战讲解**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0204)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0204)
+**第一次学**　[后端渲染怎样确认“可借 2 本”在网页到达之前就已写好](https://github.com/BuiltByChance/java-spring-practice/blob/main/learn/server-rendering.md)
+
+**边做边看**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0204)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0204)
 
 服务端把数据和模板组合成 HTML 再交给浏览器。动态页面往往在请求到达时生成，浏览器解析 HTML 后就能显示其中的文字。
 
@@ -72,7 +80,9 @@ Servlet 是处理请求、构造响应的服务器端 Java 组件。Web 容器�
 
 ## JSP（JavaServer Pages，现称 Jakarta Pages）
 
-**实战讲解**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0205)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0205)
+**第一次学**　[JSP 怎样把请求属性填入 HTML，浏览器为什么看不到美元符号](https://github.com/BuiltByChance/java-spring-practice/blob/main/learn/jsp.md)
+
+**边做边看**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0205)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0205)
 
 用模板文字、表达式和标签组合动态页面。容器把 JSP 转换成 Servlet 并编译，后续请求可以复用编译结果。
 
@@ -88,7 +98,9 @@ Servlet 是处理请求、构造响应的服务器端 Java 组件。Web 容器�
 
 ## WAR 包（Web Application Archive，.war）
 
-**实战讲解**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0206)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0206)
+**第一次学**　[WAR 包里面要放什么，为什么有时能编译却整个站都是 404](https://github.com/BuiltByChance/java-spring-practice/blob/main/learn/war.md)
+
+**边做边看**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0206)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0206)
 
 WAR 按约定目录结构打包 Java Web 模块。常见内容有页面、静态资源、`WEB-INF/classes` 下的应用类和 `WEB-INF/lib` 下的依赖。
 

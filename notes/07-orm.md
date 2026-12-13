@@ -8,7 +8,9 @@
 
 ## 对象关系映射（ORM，Object-Relational Mapping）
 
-**实战讲解**　[09.05　Hibernate 和 MyBatis 访问同一张表，为什么读到两个库存](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/05-data/README.md#learn-b0701)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/05-data/README.md#try-b0701)
+**第一次学**　[ORM 到底把一行数据库记录变成了什么](https://github.com/BuiltByChance/java-spring-practice/blob/main/learn/orm.md)
+
+**边做边看**　[09.05　Hibernate 和 MyBatis 访问同一张表，为什么读到两个库存](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/05-data/README.md#learn-b0701)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/05-data/README.md#try-b0701)
 
 ORM 建立对象属性与表字段之间的对应关系，把关联和常见读写转换为 SQL。具体工具可能自动跟踪实体变化，也可能要求显式保存。
 
@@ -24,7 +26,9 @@ ORM 建立对象属性与表字段之间的对应关系，把关联和常见读�
 
 ## Hibernate（Java）
 
-**实战讲解**　[09.05　Hibernate 和 MyBatis 访问同一张表，为什么读到两个库存](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/05-data/README.md#learn-b0702)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/05-data/README.md#try-b0702)
+**第一次学**　[Hibernate 为什么 find 第二次仍读到旧库存，refresh 后才变成 1](https://github.com/BuiltByChance/java-spring-practice/blob/main/learn/hibernate.md)
+
+**边做边看**　[09.05　Hibernate 和 MyBatis 访问同一张表，为什么读到两个库存](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/05-data/README.md#learn-b0702)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/05-data/README.md#try-b0702)
 
 Hibernate ORM 在持久化上下文中跟踪受管实体。脏检查识别对象的字段变化，在刷新阶段将待处理的修改同步到数据库。
 
@@ -40,7 +44,9 @@ Hibernate ORM 在持久化上下文中跟踪受管实体。脏检查识别对象
 
 ## MyBatis（Java）
 
-**实战讲解**　[09.05　Hibernate 和 MyBatis 访问同一张表，为什么读到两个库存](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/05-data/README.md#learn-b0703)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/05-data/README.md#try-b0703)
+**第一次学**　[MyBatis 用一个没有方法体的接口执行 SQL，返回的 1 到底是什么](https://github.com/BuiltByChance/java-spring-practice/blob/main/learn/mybatis.md)
+
+**边做边看**　[09.05　Hibernate 和 MyBatis 访问同一张表，为什么读到两个库存](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/05-data/README.md#learn-b0703)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/05-data/README.md#try-b0703)
 
 以 SQL 映射为中心，开发者编写语句，由框架绑定参数并将结果映射到对象。可用 `resultMap` 处理列名、属性名和关联结构的差异。
 
@@ -56,7 +62,9 @@ Hibernate ORM 在持久化上下文中跟踪受管实体。脏检查识别对象
 
 ## SQLAlchemy（Python）
 
-**实战讲解**　[08.05　FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#learn-b0704)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#try-b0704)
+**第一次学**　[SQLAlchemy 先把一行书记录读成对象，再让两次修改一起成功](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/sqlalchemy.md)
+
+**边做边看**　[08.05　FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#learn-b0704)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#try-b0704)
 
 ORM 层通过 `Session` 管理对象身份、待写入的变更和事务。刷新将变更发送给数据库，提交完成事务，回滚则撤销未提交的写入。
 
@@ -72,7 +80,9 @@ ORM 层通过 `Session` 管理对象身份、待写入的变更和事务。刷�
 
 ## Prisma ORM（Node.js 与 TypeScript）
 
-**实战讲解**　[10.07　Prisma 从 schema 生成客户端，验证借阅与回滚](https://github.com/BuiltByChance/node-web-practice/blob/main/practice/07-prisma/README.md#learn-b0705)　·　[独立练习与参考解法](https://github.com/BuiltByChance/node-web-practice/blob/main/practice/07-prisma/README.md#try-b0705)
+**第一次学**　[Prisma 从模型文件生成查书工具，再用事务留下正确的借阅记录](https://github.com/BuiltByChance/node-web-practice/blob/main/learn/prisma.md)
+
+**边做边看**　[10.07　Prisma 从 schema 生成客户端，验证借阅与回滚](https://github.com/BuiltByChance/node-web-practice/blob/main/practice/07-prisma/README.md#learn-b0705)　·　[独立练习与参考解法](https://github.com/BuiltByChance/node-web-practice/blob/main/practice/07-prisma/README.md#try-b0705)
 
 以 Prisma ORM 6 为例，生成的 Prisma Client 可按模型声明查询所需字段与关联，并根据查询形状推断 TypeScript 返回类型。
 
@@ -88,7 +98,9 @@ ORM 层通过 `Session` 管理对象身份、待写入的变更和事务。刷�
 
 ## TypeORM（Node.js 与 TypeScript）
 
-**实战讲解**　[10.08　TypeORM 用一个事务把书从 A 架移到 B 架](https://github.com/BuiltByChance/node-web-practice/blob/main/practice/08-typeorm/README.md#learn-b0706)　·　[独立练习与参考解法](https://github.com/BuiltByChance/node-web-practice/blob/main/practice/08-typeorm/README.md#try-b0706)
+**第一次学**　[TypeORM 把一本书从 A 架挪到 B 架，B 不存在时怎样撤销](https://github.com/BuiltByChance/node-web-practice/blob/main/learn/typeorm.md)
+
+**边做边看**　[10.08　TypeORM 用一个事务把书从 A 架移到 B 架](https://github.com/BuiltByChance/node-web-practice/blob/main/practice/08-typeorm/README.md#learn-b0706)　·　[独立练习与参考解法](https://github.com/BuiltByChance/node-web-practice/blob/main/practice/08-typeorm/README.md#try-b0706)
 
 以实体为中心提供仓库接口。`EntityManager` 可操作多类实体，`Repository` 则把常用查询与保存操作限定在某个具体实体上。
 
@@ -104,7 +116,9 @@ ORM 层通过 `Session` 管理对象身份、待写入的变更和事务。刷�
 
 ## Sequelize（Node.js）
 
-**实战讲解**　[10.09　Sequelize 用 PostgreSQL 验证两张表一起回滚](https://github.com/BuiltByChance/node-web-practice/blob/main/practice/09-sequelize/README.md#learn-b0707)　·　[独立练习与参考解法](https://github.com/BuiltByChance/node-web-practice/blob/main/practice/09-sequelize/README.md#try-b0707)
+**第一次学**　[Sequelize 为什么改了数据库还要 reload，怎样让扣书和登记一起撤销](https://github.com/BuiltByChance/node-web-practice/blob/main/learn/sequelize.md)
+
+**边做边看**　[10.09　Sequelize 用 PostgreSQL 验证两张表一起回滚](https://github.com/BuiltByChance/node-web-practice/blob/main/practice/09-sequelize/README.md#learn-b0707)　·　[独立练习与参考解法](https://github.com/BuiltByChance/node-web-practice/blob/main/practice/09-sequelize/README.md#try-b0707)
 
 以 Sequelize 6 为例，模型描述表的字段与行为，模型实例代表具体记录。构建实例与将其持久化是两个可分开的步骤。
 

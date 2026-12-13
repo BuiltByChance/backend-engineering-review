@@ -8,7 +8,9 @@
 
 ## 后端测试（Backend Testing）
 
-**实战讲解**　[08.04　Flask 与 pytest 把借阅规则写成可以重复验证的 API](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#learn-b0801)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#try-b0801)
+**第一次学**　[后端测试要回答“收到拒绝后，库存还对吗”](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/backend-testing.md)
+
+**边做边看**　[08.04　Flask 与 pytest 把借阅规则写成可以重复验证的 API](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#learn-b0801)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#try-b0801)
 
 按风险和依赖范围组织验证。业务规则可在进程内快速检查，持久化与事务需要验证真实协作，关键用户流程还要确认对外可观察的结果。
 
@@ -24,7 +26,9 @@
 
 ## 单元测试（Unit Testing）
 
-**实战讲解**　[08.04　Flask 与 pytest 把借阅规则写成可以重复验证的 API](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#learn-b0802)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#try-b0802)
+**第一次学**　[单元测试怎样把“每次能借几本”单独拿出来验证](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/unit-testing.md)
+
+**边做边看**　[08.04　Flask 与 pytest 把借阅规则写成可以重复验证的 API](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#learn-b0802)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#try-b0802)
 
 隔离一个函数或对象，在可控输入下检查输出和必要的副作用。用测试替身代替外部依赖，使失败能指向具体业务规则。
 
@@ -40,7 +44,9 @@
 
 ## JUnit（Java）
 
-**实战讲解**　[09.01　Java 与 JUnit 先把借阅规则写成可执行的约定](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/01-java/README.md#learn-b0803)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/01-java/README.md#try-b0803)
+**第一次学**　[JUnit 把“库存 2，借 2，应该余 0”变成能自动运行的例子](https://github.com/BuiltByChance/java-spring-practice/blob/main/learn/junit.md)
+
+**边做边看**　[09.01　Java 与 JUnit 先把借阅规则写成可执行的约定](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/01-java/README.md#learn-b0803)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/01-java/README.md#try-b0803)
 
 JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。参数化测试能让同一项规则在多组输入下分别执行并报告结果。
 
@@ -56,7 +62,9 @@ JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。
 
 ## pytest（PyTest，Python）
 
-**实战讲解**　[08.04　Flask 与 pytest 把借阅规则写成可以重复验证的 API](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#learn-b0804)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#try-b0804)
+**第一次学**　[pytest 怎样找到测试、解释失败，并给每一条用例准备新库存](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/pytest.md)
+
+**边做边看**　[08.04　Flask 与 pytest 把借阅规则写成可以重复验证的 API](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#learn-b0804)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#try-b0804)
 
 测试函数可按参数名请求 fixture，由 pytest 准备数据或资源。使用 `yield` 的 fixture 可把清理逻辑安排在测试结束后执行。
 
@@ -72,7 +80,9 @@ JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。
 
 ## 集成测试（Integration Testing）
 
-**实战讲解**　[08.05　FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#learn-b0805)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#try-b0805)
+**第一次学**　[集成测试怎样发现“接口说成功，换个连接却找不到记录”](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/integration-testing.md)
+
+**边做边看**　[08.05　FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#learn-b0805)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#try-b0805)
 
 让多个实际组件共同运行，检查接口契约、对象装配、数据库映射及事务等边界。选择真实依赖的范围取决于本次要验证的行为。
 
@@ -88,7 +98,9 @@ JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。
 
 ## 端到端测试（E2E，End-to-End Testing）
 
-**实战讲解**　[08.05　FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#learn-b0806)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#try-b0806)
+**第一次学**　[端到端测试从“借一本”按钮出发，为什么还要刷新一次](https://github.com/BuiltByChance/backend-engineering-review/blob/main/learn/e2e-testing.md)
+
+**边做边看**　[08.05　FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#learn-b0806)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#try-b0806)
 
 从用户入口操作系统，穿过页面、服务和存储，验证关键任务能否完成。应优先选择少量价值高、跨组件的路径。
 
@@ -104,7 +116,9 @@ JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。
 
 ## API 测试工具（API Testing Tools）
 
-**实战讲解**　[02.02　把手工请求变成可回归的接口测试](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#learn-b0807)　·　[独立练习与参考解法](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#try-b0807)
+**第一次学**　[API 测试工具怎样证明一次保存真的成功](https://github.com/BuiltByChance/web-protocols-review/blob/main/learn/api-testing.md)
+
+**边做边看**　[02.02　把手工请求变成可回归的接口测试](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#learn-b0807)　·　[独立练习与参考解法](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#try-b0807)
 
 直接向服务发送请求并验证响应协议与业务结果，无须通过浏览器界面触发。可以把多次请求串联，检查写入后的可读状态。
 
@@ -120,7 +134,9 @@ JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。
 
 ## Postman
 
-**实战讲解**　[02.02　把手工请求变成可回归的接口测试](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#learn-b0808)　·　[独立练习与参考解法](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#try-b0808)
+**第一次学**　[Postman 从空白请求到自动沿用上一条的地址](https://github.com/BuiltByChance/web-protocols-review/blob/main/learn/postman.md)
+
+**边做边看**　[02.02　把手工请求变成可回归的接口测试](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#learn-b0808)　·　[独立练习与参考解法](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#try-b0808)
 
 可把 HTTP 请求保存为集合，在响应返回后运行脚本。`pm.test` 为检查命名，`pm.expect` 等断言用于比较返回字段和期望值。
 
@@ -136,7 +152,9 @@ JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。
 
 ## Insomnia
 
-**实战讲解**　[02.02　把手工请求变成可回归的接口测试](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#learn-b0809)　·　[独立练习与参考解法](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#try-b0809)
+**第一次学**　[Insomnia 用两次相同的 PATCH 看懂版本冲突](https://github.com/BuiltByChance/web-protocols-review/blob/main/learn/insomnia.md)
+
+**边做边看**　[02.02　把手工请求变成可回归的接口测试](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#learn-b0809)　·　[独立练习与参考解法](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#try-b0809)
 
 请求前脚本可准备变量和请求参数，响应后脚本可用 `insomnia.test`、`insomnia.expect` 验证结果，也能为下一次请求保存数据。
 

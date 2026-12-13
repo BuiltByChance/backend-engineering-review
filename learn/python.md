@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/02-cli/README.md)　·　[独立练习](../practice/02-cli/README.md#try-b0111)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Python 变量、缩进、列表、字典和循环](basics/python.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)　·　[类、对象、虚拟环境和依赖安装](basics/python-env.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Python 变量、缩进、列表、字典和循环](basics/python.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)　·　[类、对象、虚拟环境和依赖安装](basics/python-env.md)
 
 任务很小。书号 101 先借出 2 本，又借出 3 本。102 借出 1 本，随后还有一条数量 0 的记录。希望输出 101 共 5 本，102 共 1 本。要让 Python 完成它，先教程序怎么记数字、找同一本书、连续做四次相同的事。
 

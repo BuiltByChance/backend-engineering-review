@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/01-stack/README.md)　·　[独立练习](../practice/01-stack/README.md#try-b0108)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[打开终端、进入目录、读命令、停止服务](basics/terminal.md)　·　[表、行、键、查询和聚合](basics/sql.md)　·　[进程、日志、端口、磁盘与容器](basics/ops.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[打开终端、进入目录、读命令、停止服务](basics/terminal.md)　·　[表、行、键、查询和聚合](basics/sql.md)　·　[进程、日志、端口、磁盘与容器](basics/ops.md)
 
 **需要时回看**　[Web 技术栈](web-stack.md)
 
@@ -12,7 +12,7 @@
 
 ## 登录和建一张临时表
 
-本例使用单独的本机 MySQL 8.4 练习实例。按 [官方安装说明](https://dev.mysql.com/doc/refman/8.4/en/installing.html) 为当前系统准备服务器和客户端。使用本机有建临时表权限的练习账户，以下命令假设它叫 learner、端口是 3306。若使用配套实作的初始化账户，在自己环境中换成对应名字。只读的 books_lab_reader 只用于查询现有书目。
+本例使用单独的本机 MySQL 8.4 练习实例。按 [官方安装说明](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/installing.html) 为当前系统准备服务器和客户端。使用本机有建临时表权限的练习账户，以下命令假设它叫 learner、端口是 3306。若使用配套实作的初始化账户，在自己环境中换成对应名字。只读的 books_lab_reader 只用于查询现有书目。
 
 ```sh
 mysql --version
@@ -85,7 +85,7 @@ SELECT stock FROM shelf WHERE id = 1;
 
 </details>
 
-[连接服务器](https://dev.mysql.com/doc/refman/8.4/en/connecting.html)　·　[建表](https://dev.mysql.com/doc/refman/8.4/en/creating-tables.html)　·　[临时表](https://dev.mysql.com/doc/refman/8.4/en/create-temporary-table.html)　·　[事务开始、提交与回滚](https://dev.mysql.com/doc/refman/8.4/en/commit.html)
+[连接服务器](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/connecting.html)　·　[建表](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/creating-tables.html)　·　[临时表](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/create-temporary-table.html)　·　[事务开始、提交与回滚](https://docs.oracle.com/cd/E17952_01/mysql-8.4-en/commit.html)
 
 ---
 

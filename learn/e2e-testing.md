@@ -2,7 +2,7 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/05-fastapi/README.md)　·　[独立练习](../practice/05-fastapi/README.md#try-b0806)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)　·　[标签、样式、DOM 和点击事件](basics/page.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)　·　[标签、样式、DOM 和点击事件](basics/page.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
 
 **需要时回看**　[集成测试](integration-testing.md)　·　[FastAPI](fastapi.md)
 

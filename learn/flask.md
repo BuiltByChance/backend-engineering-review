@@ -2,7 +2,9 @@
 
 [专题首页](../README.md)　·　[从头学](README.md)　·　[配套实作](../practice/04-flask/README.md)　·　[独立练习](../practice/04-flask/README.md#try-b0503)
 
-**第一次读代码**　[基础课](basics/README.md)　·　[类、对象、虚拟环境和依赖安装](basics/python-env.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
+**第一次读代码**　[基础课](basics/README.md)　·　[术语和符号](basics/symbols.md)　·　[类、对象、虚拟环境和依赖安装](basics/python-env.md)　·　[Python 函数、导入、多个返回值和异常](basics/python-call.md)　·　[从本机地址到 HTTP 请求与 JSON 响应](basics/network.md)
+
+[先猜结果，再一步步核对](walk.md#walk-flask)
 
 **需要时回看**　[Python Web 框架](python-web.md)　·　[Python](python.md)
 
