@@ -8,6 +8,8 @@
 
 ## Spring Framework
 
+**实战讲解**　[09.03　不启动 Web 服务，先弄清 Spring 容器究竟做了什么](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/03-spring/README.md#learn-b0301)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/03-spring/README.md#try-b0301)
+
 Java 应用框架，围绕对象装配提供事务、数据访问、Web 开发等模块。应用可以选择所需模块，将核心业务写在普通 Java 对象中。
 
 **例子**　借阅服务只依赖库存接口。Spring 负责把实际仓库传给服务，Web 模块负责把外部请求转成对服务的方法调用。
@@ -21,6 +23,8 @@ Java 应用框架，围绕对象装配提供事务、数据访问、Web 开发�
 <a id="term-02"></a>
 
 ## 控制反转（IoC，Inversion of Control）
+
+**实战讲解**　[09.03　不启动 Web 服务，先弄清 Spring 容器究竟做了什么](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/03-spring/README.md#learn-b0302)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/03-spring/README.md#try-b0302)
 
 把对象创建、依赖选择或调用时机等控制权交给外部机制。以 Spring 为例，容器根据配置创建对象并装配它们之间的关系。
 
@@ -36,6 +40,8 @@ Java 应用框架，围绕对象装配提供事务、数据访问、Web 开发�
 
 ## 依赖注入（DI，Dependency Injection）
 
+**实战讲解**　[09.03　不启动 Web 服务，先弄清 Spring 容器究竟做了什么](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/03-spring/README.md#learn-b0303)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/03-spring/README.md#try-b0303)
+
 对象通过构造器、工厂方法参数或属性接收协作者。构造器注入可直接表达必需依赖，便于在不同环境里单独创建和测试对象。
 
 **例子**　`new LoanService(fakeRepo)` 给服务传入内存仓库，测试可以预先设定库存并验证处理结果。
@@ -49,6 +55,8 @@ Java 应用框架，围绕对象装配提供事务、数据访问、Web 开发�
 <a id="term-04"></a>
 
 ## Spring 容器（IoC Container）
+
+**实战讲解**　[09.03　不启动 Web 服务，先弄清 Spring 容器究竟做了什么](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/03-spring/README.md#learn-b0304)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/03-spring/README.md#try-b0304)
 
 `ApplicationContext` 读取配置，创建并管理称为 Bean 的对象。对象作用域决定实例如何复用，默认单例按容器内的 Bean 定义计算。
 
@@ -64,6 +72,8 @@ Java 应用框架，围绕对象装配提供事务、数据访问、Web 开发�
 
 ## 面向切面编程（AOP，Aspect-Oriented Programming）
 
+**实战讲解**　[09.03　不启动 Web 服务，先弄清 Spring 容器究竟做了什么](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/03-spring/README.md#learn-b0305)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/03-spring/README.md#try-b0305)
+
 把计时、日志和事务等跨多个方法的共同行为提取为切面。Spring AOP 常用代理拦截符合条件的方法调用，在目标方法前后执行附加逻辑。
 
 **例子**　控制器经代理调用 `borrow()` 时会计时。该对象内部执行 `this.check()`，内部这次调用绕过代理，针对 `check()` 的计时可能没有记录。
@@ -77,6 +87,8 @@ Java 应用框架，围绕对象装配提供事务、数据访问、Web 开发�
 <a id="term-06"></a>
 
 ## Spring MVC
+
+**实战讲解**　[09.04　用 Spring MVC 和 Spring Boot 暴露可测试的借阅接口](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/04-mvc/README.md#learn-b0306)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/04-mvc/README.md#try-b0306)
 
 基于 Servlet 的 Web 框架。`DispatcherServlet` 接收请求，通过映射和适配器调用控制器，再根据返回值处理视图或写入响应体。
 
@@ -92,6 +104,8 @@ Java 应用框架，围绕对象装配提供事务、数据访问、Web 开发�
 
 ## Spring Boot
 
+**实战讲解**　[09.04　用 Spring MVC 和 Spring Boot 暴露可测试的借阅接口](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/04-mvc/README.md#learn-b0307)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/04-mvc/README.md#try-b0307)
+
 在 Spring 基础上用依赖组合与条件式自动配置简化应用启动。类路径上的库、配置属性以及已有 Bean 共同决定某个默认配置是否生效。
 
 **例子**　存在合适的嵌入式数据库依赖且满足其他条件时，Boot 可配置数据源。显式提供 `DataSource` Bean 后，默认创建逻辑会退让。
@@ -105,6 +119,8 @@ Java 应用框架，围绕对象装配提供事务、数据访问、Web 开发�
 <a id="term-08"></a>
 
 ## 约定优于配置（Convention over Configuration）
+
+**实战讲解**　[09.04　用 Spring MVC 和 Spring Boot 暴露可测试的借阅接口](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/04-mvc/README.md#learn-b0308)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/04-mvc/README.md#try-b0308)
 
 框架把常见的项目组织方式设为默认行为，开发者只需明确声明例外。理解扫描起点，比记住所有配置项更有助于定位组件缺失。
 

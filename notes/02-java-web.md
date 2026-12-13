@@ -8,6 +8,8 @@
 
 ## Java
 
+**实战讲解**　[09.01　Java 与 JUnit 先把借阅规则写成可执行的约定](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/01-java/README.md#learn-b0201)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/01-java/README.md#try-b0201)
+
 Java 是静态类型编程语言，也有配套的开发和运行平台。常规构建中，编译器将源文件编译为字节码，兼容的 Java 虚拟机负责执行。
 
 **例子**　对包含主方法且未声明包名的 `BookApp.java` 执行 `javac BookApp.java`，再在相同目录执行 `java BookApp` 运行。
@@ -21,6 +23,8 @@ Java 是静态类型编程语言，也有配套的开发和运行平台。常规
 <a id="term-02"></a>
 
 ## J2EE（Java 2 Platform, Enterprise Edition）
+
+**实战讲解**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0202)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0202)
 
 J2EE 是 Java 企业平台的历史名称，后续演变为 Java EE 和 Jakarta EE。平台规定 Web 组件等标准，由兼容的服务器或容器实现。
 
@@ -36,6 +40,8 @@ J2EE 是 Java 企业平台的历史名称，后续演变为 Java EE 和 Jakarta 
 
 ## Servlet 与 Web 容器（Servlet Container）
 
+**实战讲解**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0203)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0203)
+
 Servlet 是处理请求、构造响应的服务器端 Java 组件。Web 容器管理组件生命周期，将匹配 URL 的请求交给相应组件处理。
 
 **例子**　两个读者同时查书时，容器可以并发调用同一个 Servlet 实例。把当前读者编号放进方法局部变量，可避免两个请求覆盖同一个字段。
@@ -49,6 +55,8 @@ Servlet 是处理请求、构造响应的服务器端 Java 组件。Web 容器�
 <a id="term-04"></a>
 
 ## 后端渲染（服务端渲染，SSR）
+
+**实战讲解**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0204)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0204)
 
 服务端把数据和模板组合成 HTML 再交给浏览器。动态页面往往在请求到达时生成，浏览器解析 HTML 后就能显示其中的文字。
 
@@ -64,6 +72,8 @@ Servlet 是处理请求、构造响应的服务器端 Java 组件。Web 容器�
 
 ## JSP（JavaServer Pages，现称 Jakarta Pages）
 
+**实战讲解**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0205)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0205)
+
 用模板文字、表达式和标签组合动态页面。容器把 JSP 转换成 Servlet 并编译，后续请求可以复用编译结果。
 
 **例子**　控制器把 `book` 放到请求作用域，模板用 `${book.title}` 读取属性。查看 HTML 响应时将看到对应书名。
@@ -77,6 +87,8 @@ Servlet 是处理请求、构造响应的服务器端 Java 组件。Web 容器�
 <a id="term-06"></a>
 
 ## WAR 包（Web Application Archive，.war）
+
+**实战讲解**　[09.02　Servlet 接收参数，JSP 渲染 HTML，再封装成 WAR](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#learn-b0206)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/02-servlet/README.md#try-b0206)
 
 WAR 按约定目录结构打包 Java Web 模块。常见内容有页面、静态资源、`WEB-INF/classes` 下的应用类和 `WEB-INF/lib` 下的依赖。
 

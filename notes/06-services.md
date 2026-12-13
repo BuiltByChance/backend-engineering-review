@@ -8,6 +8,8 @@
 
 ## 微服务架构（Microservices）
 
+**实战讲解**　[11.01　把目录和库存拆成两个进程，亲手触发一次熔断](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/01-stock/README.md#learn-b0601)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/01-stock/README.md#try-b0601)
+
 围绕业务能力拆分能独立开发和部署的服务。各服务管理自己的数据和内部实现，借助明确的接口或事件对外协作。
 
 **例子**　目录服务可独立发布检索改进。借阅服务通过目录接口取书目信息，不必同时部署新版检索代码。
@@ -21,6 +23,8 @@
 <a id="term-02"></a>
 
 ## 分布式系统（Distributed Systems）
+
+**实战讲解**　[11.01　把目录和库存拆成两个进程，亲手触发一次熔断](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/01-stock/README.md#learn-b0602)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/01-stock/README.md#try-b0602)
 
 多个节点通过消息协作，节点与网络可能独立发生故障。调用方在期限内没有收到响应，只能确定自己没拿到结果。
 
@@ -36,6 +40,8 @@
 
 ## 技术异构性（Polyglot Programming）
 
+**实战讲解**　[11.01　把目录和库存拆成两个进程，亲手触发一次熔断](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/01-stock/README.md#learn-b0603)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/01-stock/README.md#try-b0603)
+
 不同服务可根据负载、工具和团队经验选择语言、框架与数据存储。稳定的外部契约允许实现细节各自变化。
 
 **例子**　Java 服务记录借阅事件，Python 服务生成推荐。双方约定图书编号是字符串，避免 `"0042"` 被某一端转成整数后丢失前导零。
@@ -49,6 +55,8 @@
 <a id="term-04"></a>
 
 ## 熔断（Circuit Breaker）
+
+**实战讲解**　[11.01　把目录和库存拆成两个进程，亲手触发一次熔断](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/01-stock/README.md#learn-b0604)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/01-stock/README.md#try-b0604)
 
 关闭时放行远程调用。失败达到阈值后打开，快速拒绝一段时间。随后进入半开状态，放行少量探测请求，再据结果恢复或重新打开。
 
@@ -64,6 +72,8 @@
 
 ## 服务降级（Graceful Degradation）
 
+**实战讲解**　[11.01　把目录和库存拆成两个进程，亲手触发一次熔断](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/01-stock/README.md#learn-b0605)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/01-stock/README.md#try-b0605)
+
 资源紧张或依赖不可用时，减少返回的数据、改用成本更低的计算，或暂时关闭次要功能，优先维持核心流程。
 
 **例子**　个性化推荐超时，可展示带更新时间的热门书单。若扣减库存的结果未知，则显示“正在确认”并提供结果查询。
@@ -77,6 +87,8 @@
 <a id="term-06"></a>
 
 ## Java 微服务框架
+
+**实战讲解**　[11.02　Spring Cloud 按服务名找到两个库存副本](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/02-client/README.md#learn-b0606)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/02-client/README.md#try-b0606)
 
 为 Java 服务提供启动、HTTP 接口、配置和管理等运行能力，通常借助配套组件处理跨进程通信、服务定位和故障隔离。
 
@@ -92,6 +104,8 @@
 
 ## Spring Cloud
 
+**实战讲解**　[11.02　Spring Cloud 按服务名找到两个库存副本](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/02-client/README.md#learn-b0607)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/02-client/README.md#try-b0607)
+
 一组建立在 Spring 生态之上的项目，为分布式应用提供配置管理、服务发现、路由等常见能力。可根据需求选择具体组件。
 
 **例子**　已有两个 Spring Boot 服务只想共享外部配置时，可先引入 Config。以后需要统一入口时，再评估 Gateway。
@@ -105,6 +119,8 @@
 <a id="term-08"></a>
 
 ## 服务发现（Service Discovery）
+
+**实战讲解**　[11.02　Spring Cloud 按服务名找到两个库存副本](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/02-client/README.md#learn-b0608)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/02-client/README.md#try-b0608)
 
 把逻辑服务名解析为当前可用的候选实例地址。应用可通过服务注册表或平台提供的发现机制获取实例列表，再由负载均衡策略选择目标。
 
@@ -120,6 +136,8 @@
 
 ## API 网关（API Gateway）
 
+**实战讲解**　[11.03　Spring Cloud Gateway 只开放一条只读目录路径](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/03-gateway/README.md#learn-b0609)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/03-gateway/README.md#try-b0609)
+
 网关作为访问多个后端的统一入口，根据路径等条件匹配路由。过滤器可在转发前处理请求，也可在后端返回后处理响应。
 
 **例子**　把 `/api/books/**` 转到目录服务，`/api/loans/**` 转到借阅服务。网关可在两类请求前后统一记录处理时间。
@@ -134,6 +152,8 @@
 
 ## 声明式 HTTP 客户端（Declarative HTTP Client）
 
+**实战讲解**　[11.02　Spring Cloud 按服务名找到两个库存副本](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/02-client/README.md#learn-b0610)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/02-client/README.md#try-b0610)
+
 用接口和注解描述 HTTP 方法、路径、参数与返回类型，框架生成客户端代理，把方法调用转换为网络交互。
 
 **例子**　Spring HTTP Service Clients 可以在接口方法上标记 `@GetExchange("/books/{id}")`。调用代理时将编号填入路径，再把响应转换为对象。
@@ -147,6 +167,8 @@
 <a id="term-11"></a>
 
 ## 分布式配置中心（Distributed Config Center）
+
+**实战讲解**　[11.04　Spring Cloud Config 给同一个 JAR 选择不同环境值](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/04-config/README.md#learn-b0611)　·　[独立练习与参考解法](https://github.com/BuiltByChance/distributed-services-practice/blob/main/practice/04-config/README.md#try-b0611)
 
 集中维护多个应用的外部配置。Spring Cloud Config 可按应用名、运行环境和版本标签选取配置，客户端在启动等阶段读取并应用。
 

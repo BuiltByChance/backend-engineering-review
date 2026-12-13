@@ -8,6 +8,8 @@
 
 ## Python Web 框架
 
+**实战讲解**　[08.03　Django 从模型和迁移生成可点击的图书目录](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/03-django/README.md#learn-b0501)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/03-django/README.md#try-b0501)
+
 把服务器收到的请求分派到 Python 函数或类，并用其返回值构造响应。WSGI 规定传统同步应用与服务器的接口，ASGI 用异步消息接口支持更丰富的连接类型。
 
 **例子**　Flask 应用可以交给 WSGI 服务器运行。需要原生处理 WebSocket 会话时，可采用支持该连接协议的 ASGI 服务器与应用。
@@ -21,6 +23,8 @@
 <a id="term-02"></a>
 
 ## Django
+
+**实战讲解**　[08.03　Django 从模型和迁移生成可点击的图书目录](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/03-django/README.md#learn-b0502)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/03-django/README.md#try-b0502)
 
 整合 URL 分派、视图、模板、模型和管理后台。URL 配置按声明顺序尝试匹配，命中后把请求及捕获的参数交给对应视图。
 
@@ -36,6 +40,8 @@
 
 ## Flask
 
+**实战讲解**　[08.04　Flask 与 pytest 把借阅规则写成可以重复验证的 API](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#learn-b0503)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#try-b0503)
+
 轻量 WSGI 框架。用装饰器把 URL 规则绑定给 Python 视图函数，再由框架把函数返回值变成 HTTP 响应。数据库访问方式可自行选择。
 
 **例子**　`@app.get("/books/<int:book_id>")` 要求这段路径符合整数规则。若只有此路由，请求 `/books/abc` 时将得到 404，视图不会执行。
@@ -50,6 +56,8 @@
 
 ## FastAPI
 
+**实战讲解**　[08.05　FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#learn-b0504)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#try-b0504)
+
 使用 Python 类型标注描述输入，借助 Pydantic 对参数进行解析与校验，并能把参数约束写入自动生成的 API 文档。
 
 **例子**　路由 `/books/{book_id}` 声明 `book_id: int` 时，`42` 会转换成整数。传入 `abc` 默认得到 422 校验错误，处理函数不会执行。
@@ -63,6 +71,8 @@
 <a id="term-05"></a>
 
 ## Go 语言（Golang）
+
+**实战讲解**　[08.06　Go 用标准库写服务，验证 20 次并发借阅](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/06-go/README.md#learn-b0505)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/06-go/README.md#try-b0505)
 
 静态类型的编译型语言。标准库 `net/http` 定义了处理器接口，函数可以接收响应写入器与请求对象，完成路由处理和响应输出。
 

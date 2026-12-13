@@ -6,6 +6,15 @@
 
 **实测**　Go 1.27，运行 httptest 并发用例和本机 HTTP 请求。竞态检测命令供具备工具链的环境使用
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [go.mod](go.mod)
+- [main.go](main.go)
+- [main_test.go](main_test.go)
+
+</details>
+
 <a id="learn-b0505"></a>
 
 <details>
@@ -13,7 +22,7 @@
 
 **Go 语言（Golang）**　静态类型的编译型语言。标准库 `net/http` 定义了处理器接口，函数可以接收响应写入器与请求对象，完成路由处理和响应输出。
 
-[pkg.go.dev](https://pkg.go.dev/net/http)　·　[go.dev](https://go.dev/doc/articles/race_detector)
+[pkg.go.dev](https://pkg.go.dev/net/http)　·　[go.dev](https://go.dev/doc/articles/race_detector)　·　[独立练习](#try-b0505)
 
 </details>
 
@@ -100,7 +109,7 @@ func main() {
 - Shelf 把互斥锁和 map 放在一起。方法接收者是 *Shelf 指针，所有请求共享一个实例，避免复制已使用的锁。大写开头的标识符可从其他包访问，小写字段留在包内。
 - ServeMux 在 1.22 起支持这里使用的方法与路径模式。URL 中的 id 通过 PathValue 读为字符串。map 的第二个返回值区分「没有这本」和「这本还剩 0」。
 - net/http 可同时处理请求。读取、判断、扣减和取得响应快照都在一次临界区内。复制 n 后解锁再写响应，避免把慢客户端的网络等待算进持锁时间。响应头必须在 WriteHeader 前写入。示例省略了网络写失败的日志，真实服务还应处理取消、关闭和连接超时。
-- 这里只有一个进程一份 map。多个副本各有锁和库存；若需要跨进程保证，就要把校验与扣减移到共享的原子写入处。
+- 这里只有一个进程一份 map。多个副本各有锁和库存。若需要跨进程保证，就要把校验与扣减移到共享的原子写入处。
 
 ## 并发结果怎样收集
 
@@ -163,6 +172,25 @@ NewRequest 创建模拟服务端请求，Recorder 记录响应，ServeHTTP 让�
 </details>
 
 [模块入门](https://go.dev/doc/tutorial/create-module) · [net/http](https://pkg.go.dev/net/http) · [httptest](https://pkg.go.dev/net/http/httptest) · [互斥锁](https://pkg.go.dev/sync#Mutex) · [竞态检测](https://go.dev/doc/articles/race_detector)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0505"></a>
+
+### Go 语言（Golang）
+
+把 Go 的并发测试从 20 个请求改成 50 个，库存仍是两本。
+
+<details>
+<summary>核对做法与结果</summary>
+
+同步调整启动数量与结果接收数量，汇总响应码。期望 2 次 200、48 次 409，最终 GET 为 0。运行 go test，在支持竞态检测器的环境补跑 -race。互斥锁只覆盖同一进程。
+
+[回看讲解](#learn-b0505)
+
+</details>
 
 ---
 

@@ -6,6 +6,18 @@
 
 **实测**　Python 3.13、FastAPI、SQLAlchemy 2、SQLite。验证 API 契约、重启持久化以及 Chrome 端到端流程
 
+<details>
+<summary>本章文件 · 6 份</summary>
+
+- [e2e.py](e2e.py)
+- [index.html](index.html)
+- [main.py](main.py)
+- [requirements.txt](requirements.txt)
+- [storage.py](storage.py)
+- [test_api.py](test_api.py)
+
+</details>
+
 <a id="learn-b0504"></a>
 
 <details>
@@ -13,7 +25,7 @@
 
 **FastAPI**　使用 Python 类型标注描述输入，借助 Pydantic 对参数进行解析与校验，并能把参数约束写入自动生成的 API 文档。
 
-[fastapi.tiangolo.com](https://fastapi.tiangolo.com/tutorial/path-params/)
+[fastapi.tiangolo.com](https://fastapi.tiangolo.com/tutorial/path-params/)　·　[独立练习](#try-b0504)
 
 </details>
 
@@ -84,7 +96,7 @@ def create_app(path="books.db"):
 app = create_app()
 ```
 
-路径参数按 int 解析，正文由 Pydantic 模型描述。strict=True 使数字字符串也无法通过。请求格式合法却找不到书，返回 404；能找到却不足，返回 409。`/openapi.json` 展示自动生成的接口契约。读写使用同步 SQLAlchemy Session，处理函数使用 def。若切换异步数据库驱动，要成套使用相应的异步会话和等待方式。
+路径参数按 int 解析，正文由 Pydantic 模型描述。strict=True 使数字字符串也无法通过。请求格式合法却找不到书，返回 404。能找到却不足，返回 409。`/openapi.json` 展示自动生成的接口契约。读写使用同步 SQLAlchemy Session，处理函数使用 def。若切换异步数据库驱动，要成套使用相应的异步会话和等待方式。
 
 ## 不让两个写请求共用一次旧读数
 
@@ -95,7 +107,7 @@ app = create_app()
 
 **SQLAlchemy（Python）**　ORM 层通过 `Session` 管理对象身份、待写入的变更和事务。刷新将变更发送给数据库，提交完成事务，回滚则撤销未提交的写入。
 
-[docs.sqlalchemy.org](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)
+[docs.sqlalchemy.org](https://docs.sqlalchemy.org/en/20/orm/session_basics.html)　·　[独立练习](#try-b0704)
 
 </details>
 
@@ -157,7 +169,7 @@ Engine 管理数据库连接来源。Book 和 Loan 描述行与对象的映射�
 
 **集成测试（Integration Testing）**　让多个实际组件共同运行，检查接口契约、对象装配、数据库映射及事务等边界。选择真实依赖的范围取决于本次要验证的行为。
 
-[Spring 文档 · 1](https://docs.spring.io/spring-framework/reference/testing/integration.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/tx.html)
+[Spring 文档 · 1](https://docs.spring.io/spring-framework/reference/testing/integration.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-framework/reference/testing/testcontext-framework/tx.html)　·　[独立练习](#try-b0805)
 
 </details>
 
@@ -226,7 +238,7 @@ def test_rollback(tmp_path, monkeypatch):
 
 **端到端测试（E2E，End-to-End Testing）**　从用户入口操作系统，穿过页面、服务和存储，验证关键任务能否完成。应优先选择少量价值高、跨组件的路径。
 
-[playwright.dev · 1](https://playwright.dev/docs/writing-tests)　·　[playwright.dev · 2](https://playwright.dev/docs/best-practices)
+[playwright.dev · 1](https://playwright.dev/docs/writing-tests)　·　[playwright.dev · 2](https://playwright.dev/docs/best-practices)　·　[独立练习](#try-b0806)
 
 </details>
 
@@ -295,6 +307,70 @@ with TemporaryDirectory() as tmp, socket.socket() as sock:
 </details>
 
 [请求模型](https://fastapi.tiangolo.com/tutorial/body/) · [FastAPI 测试](https://fastapi.tiangolo.com/tutorial/testing/) · [SQLAlchemy ORM](https://docs.sqlalchemy.org/en/20/orm/quickstart.html) · [会话事务](https://docs.sqlalchemy.org/en/20/orm/session_basics.html) · [SQLite RETURNING](https://www.sqlite.org/lang_returning.html) · [Playwright Python](https://playwright.dev/python/docs/intro)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0504"></a>
+
+### FastAPI
+
+在 FastAPI 的本地文档页发送数字 1、字符串 1、数字 4 与一个库存不足的合法请求。
+
+<details>
+<summary>核对做法与结果</summary>
+
+查看 /openapi.json 与实际响应。严格整数和范围约束先拦下两项不合法输入，返回 422。合法请求进入业务层，缺少库存时得到 409，成功写入为 201。
+
+[回看讲解](#learn-b0504)
+
+</details>
+
+<a id="try-b0704"></a>
+
+### SQLAlchemy（Python）
+
+在 SQLAlchemy 的扣库存和写借阅记录之间人为抛出测试异常，用第二个 Session 查结果。
+
+<details>
+<summary>核对做法与结果</summary>
+
+把条件更新和新增记录放在同一 db.begin() 内。异常离开事务上下文后应回滚。flush 后已有编号不代表已提交，另开会话读取应看到原库存且无新记录。
+
+[回看讲解](#learn-b0704)
+
+</details>
+
+<a id="try-b0805"></a>
+
+### 集成测试（Integration Testing）
+
+把 API 客户端与临时 SQLite 文件接在一起。两次申请最后一本书，如何验证数据库和响应一致？
+
+<details>
+<summary>核对做法与结果</summary>
+
+通过同一临时库执行两次请求，预期一次 201、另一次 409。独立查询时库存 0，借阅记录只有一条。用独立测试目录和生命周期，避免连到开发用数据库。
+
+[回看讲解](#learn-b0805)
+
+</details>
+
+<a id="try-b0806"></a>
+
+### 端到端测试（E2E，End-to-End Testing）
+
+借阅按钮点击后页面显示成功，怎样证明并非只更新了前端数字？
+
+<details>
+<summary>核对做法与结果</summary>
+
+让浏览器连接实际后端，点击并等待目标请求和界面更新。刷新或另开页面，重新 GET 核对库存，再检查借阅记录。演练冲突时显示失败且可恢复，不能只看截图。
+
+[回看讲解](#learn-b0806)
+
+</details>
 
 ---
 

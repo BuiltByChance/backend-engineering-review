@@ -8,6 +8,8 @@
 
 ## 后端测试（Backend Testing）
 
+**实战讲解**　[08.04　Flask 与 pytest 把借阅规则写成可以重复验证的 API](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#learn-b0801)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#try-b0801)
+
 按风险和依赖范围组织验证。业务规则可在进程内快速检查，持久化与事务需要验证真实协作，关键用户流程还要确认对外可观察的结果。
 
 **例子**　先验证零库存时拒绝借阅，再通过数据库检查失败是否回滚，最后从读者页面确认失败后仍没有新增记录。
@@ -21,6 +23,8 @@
 <a id="term-02"></a>
 
 ## 单元测试（Unit Testing）
+
+**实战讲解**　[08.04　Flask 与 pytest 把借阅规则写成可以重复验证的 API](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#learn-b0802)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#try-b0802)
 
 隔离一个函数或对象，在可控输入下检查输出和必要的副作用。用测试替身代替外部依赖，使失败能指向具体业务规则。
 
@@ -36,6 +40,8 @@
 
 ## JUnit（Java）
 
+**实战讲解**　[09.01　Java 与 JUnit 先把借阅规则写成可执行的约定](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/01-java/README.md#learn-b0803)　·　[独立练习与参考解法](https://github.com/BuiltByChance/java-spring-practice/blob/main/practice/01-java/README.md#try-b0803)
+
 JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。参数化测试能让同一项规则在多组输入下分别执行并报告结果。
 
 **例子**　若规则规定库存大于零才允许借阅，可以对 `@ParameterizedTest` 配置 `@CsvSource({"0,false","1,true","2,true"})`，逐行验证。
@@ -49,6 +55,8 @@ JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。
 <a id="term-04"></a>
 
 ## pytest（PyTest，Python）
+
+**实战讲解**　[08.04　Flask 与 pytest 把借阅规则写成可以重复验证的 API](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#learn-b0804)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/04-flask/README.md#try-b0804)
 
 测试函数可按参数名请求 fixture，由 pytest 准备数据或资源。使用 `yield` 的 fixture 可把清理逻辑安排在测试结束后执行。
 
@@ -64,6 +72,8 @@ JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。
 
 ## 集成测试（Integration Testing）
 
+**实战讲解**　[08.05　FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#learn-b0805)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#try-b0805)
+
 让多个实际组件共同运行，检查接口契约、对象装配、数据库映射及事务等边界。选择真实依赖的范围取决于本次要验证的行为。
 
 **例子**　接入隔离的测试数据库，让扣库存成功后写借阅记录时触发受控异常。待业务事务结束，用新事务读取库存，期望仍为一。
@@ -77,6 +87,8 @@ JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。
 <a id="term-06"></a>
 
 ## 端到端测试（E2E，End-to-End Testing）
+
+**实战讲解**　[08.05　FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#learn-b0806)　·　[独立练习与参考解法](https://github.com/BuiltByChance/backend-engineering-review/blob/main/practice/05-fastapi/README.md#try-b0806)
 
 从用户入口操作系统，穿过页面、服务和存储，验证关键任务能否完成。应优先选择少量价值高、跨组件的路径。
 
@@ -92,6 +104,8 @@ JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。
 
 ## API 测试工具（API Testing Tools）
 
+**实战讲解**　[02.02　把手工请求变成可回归的接口测试](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#learn-b0807)　·　[独立练习与参考解法](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#try-b0807)
+
 直接向服务发送请求并验证响应协议与业务结果，无须通过浏览器界面触发。可以把多次请求串联，检查写入后的可读状态。
 
 **例子**　先创建借阅并获取记录编号，再按编号读取，核对书号、读者和状态。最后使用测试数据清理流程恢复环境。
@@ -106,6 +120,8 @@ JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。
 
 ## Postman
 
+**实战讲解**　[02.02　把手工请求变成可回归的接口测试](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#learn-b0808)　·　[独立练习与参考解法](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#try-b0808)
+
 可把 HTTP 请求保存为集合，在响应返回后运行脚本。`pm.test` 为检查命名，`pm.expect` 等断言用于比较返回字段和期望值。
 
 **例子**　在查书请求中同时断言状态码为 200、`pm.response.json().id` 等于数值 42。若后端改为字符串，严格相等断言能发现类型变化。
@@ -119,6 +135,8 @@ JUnit Jupiter 用注解声明测试方法，配合断言比较实际与期望。
 <a id="term-09"></a>
 
 ## Insomnia
+
+**实战讲解**　[02.02　把手工请求变成可回归的接口测试](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#learn-b0809)　·　[独立练习与参考解法](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/02-tools/README.md#try-b0809)
 
 请求前脚本可准备变量和请求参数，响应后脚本可用 `insomnia.test`、`insomnia.expect` 验证结果，也能为下一次请求保存数据。
 

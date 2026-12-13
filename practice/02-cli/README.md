@@ -6,6 +6,15 @@
 
 **实测**　Perl 5 和 Python 3。比较两个脚本的标准输出、数值排序、坏行位置与错误退出
 
+<details>
+<summary>本章文件 · 3 份</summary>
+
+- [loans.tsv](loans.tsv)
+- [report.pl](report.pl)
+- [report.py](report.py)
+
+</details>
+
 <a id="learn-b0110"></a><a id="learn-b0111"></a>
 
 <details>
@@ -13,11 +22,11 @@
 
 **Perl**　Perl 是通用脚本语言，常用于处理文本和维护早期 Web 应用。命令行选项 `-n` 可以为输入逐行建立循环，`-e` 指定待执行的代码。
 
-[perldoc.perl.org](https://perldoc.perl.org/perlrun)
+[perldoc.perl.org](https://perldoc.perl.org/perlrun)　·　[独立练习](#try-b0110)
 
 **Python**　Python 用模块组织可复用函数和类型。把业务计算写进独立模块，可供 Web 请求处理器和定时任务共同调用。
 
-[docs.python.org](https://docs.python.org/3/tutorial/modules.html)
+[docs.python.org](https://docs.python.org/3/tutorial/modules.html)　·　[独立练习](#try-b0111)
 
 </details>
 
@@ -66,7 +75,7 @@ for my $id (sort { $a <=> $b } keys %totals) {
 }
 ```
 
-shift 从 @ARGV 中取一个参数，三参数 open 把文件模式和路径分开。`<$input>` 在这里每次读取一行。正则用两个捕获组取得字段；在列表上下文中把结果赋给两个标量。`defined $qty` 允许字符串 0。%totals 是哈希，访问单个值用 `$totals{$id}`。排序块中的数值比较运算符让 9 排在 101 之前。die 让进程以错误状态结束，并报告出错行号。
+shift 从 @ARGV 中取一个参数，三参数 open 把文件模式和路径分开。`<$input>` 在这里每次读取一行。正则用两个捕获组取得字段。在列表上下文中把结果赋给两个标量。`defined $qty` 允许字符串 0。%totals 是哈希，访问单个值用 `$totals{$id}`。排序块中的数值比较运算符让 9 排在 101 之前。die 让进程以错误状态结束，并报告出错行号。
 
 ## 把同一输入变成可导入的 Python 函数
 
@@ -112,6 +121,40 @@ with 管理文件生命周期，enumerate 从第 2 行开始保留文件位置�
 </details>
 
 [Perl 入门](https://perldoc.perl.org/perlintro) · [Perl open](https://perldoc.perl.org/functions/open) · [Python 文件](https://docs.python.org/3/tutorial/inputoutput.html) · [defaultdict](https://docs.python.org/3/library/collections.html#collections.defaultdict)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0110"></a>
+
+### Perl
+
+向 loans.tsv 追加一条 102、数量 4 的有效记录，再添加一条缺少数量的记录。
+
+<details>
+<summary>核对做法与结果</summary>
+
+第一轮按书号聚合得到 101 为 5、102 为 5。第二轮应以非零退出，不能输出半份汇总。用 defined 判断是否存在，数量为 0 仍是合法输入。
+
+[回看讲解](#learn-b0110)
+
+</details>
+
+<a id="try-b0111"></a>
+
+### Python
+
+将 Python 汇总函数从另一个文件导入，分别给它空数据、重复书号和坏行。
+
+<details>
+<summary>核对做法与结果</summary>
+
+导入不能自动处理命令行参数。让函数负责聚合，入口负责参数与退出状态。对有效输入和 Perl 的排序结果逐行比较，错误输入应能指出问题所在。
+
+[回看讲解](#learn-b0111)
+
+</details>
 
 ---
 

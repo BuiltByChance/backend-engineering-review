@@ -6,6 +6,23 @@
 
 **实测**　Python 3.13、Django 5.2、SQLite。生成并应用迁移，加载样本，运行两个测试和浏览器往返检查
 
+<details>
+<summary>本章文件 · 11 份</summary>
+
+- [catalogue/__init__.py](catalogue/__init__.py)
+- [catalogue/fixtures/books.json](catalogue/fixtures/books.json)
+- [catalogue/models.py](catalogue/models.py)
+- [catalogue/templates/catalogue/index.html](catalogue/templates/catalogue/index.html)
+- [catalogue/templates/catalogue/show.html](catalogue/templates/catalogue/show.html)
+- [catalogue/tests.py](catalogue/tests.py)
+- [catalogue/views.py](catalogue/views.py)
+- [manage.py](manage.py)
+- [requirements.txt](requirements.txt)
+- [settings.py](settings.py)
+- [urls.py](urls.py)
+
+</details>
+
 <a id="learn-b0501"></a><a id="learn-b0502"></a>
 
 <details>
@@ -13,11 +30,11 @@
 
 **Python Web 框架**　把服务器收到的请求分派到 Python 函数或类，并用其返回值构造响应。WSGI 规定传统同步应用与服务器的接口，ASGI 用异步消息接口支持更丰富的连接类型。
 
-[docs.python.org](https://docs.python.org/3/library/wsgiref.html)　·　[asgi.readthedocs.io](https://asgi.readthedocs.io/en/latest/introduction.html)
+[docs.python.org](https://docs.python.org/3/library/wsgiref.html)　·　[asgi.readthedocs.io](https://asgi.readthedocs.io/en/latest/introduction.html)　·　[独立练习](#try-b0501)
 
 **Django**　整合 URL 分派、视图、模板、模型和管理后台。URL 配置按声明顺序尝试匹配，命中后把请求及捕获的参数交给对应视图。
 
-[docs.djangoproject.com · 1](https://docs.djangoproject.com/en/stable/intro/overview/)　·　[docs.djangoproject.com · 2](https://docs.djangoproject.com/en/stable/topics/http/urls/)
+[docs.djangoproject.com · 1](https://docs.djangoproject.com/en/stable/intro/overview/)　·　[docs.djangoproject.com · 2](https://docs.djangoproject.com/en/stable/topics/http/urls/)　·　[独立练习](#try-b0502)
 
 </details>
 
@@ -139,6 +156,40 @@ TestCase 使用测试数据库，手工导入开发库的两本书不会自动�
 </details>
 
 [第一个视图](https://docs.djangoproject.com/en/5.2/intro/tutorial01/) · [模型与迁移](https://docs.djangoproject.com/en/5.2/intro/tutorial02/) · [Django 测试](https://docs.djangoproject.com/en/5.2/topics/testing/overview/)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0501"></a>
+
+### Python Web 框架
+
+同一请求要经过 URL 匹配、输入校验、业务处理与响应生成。分别在 Django、Flask 和 FastAPI 找到对应位置。
+
+<details>
+<summary>核对做法与结果</summary>
+
+列一行代码或文件定位每一步。Django 查 URLconf 与视图，Flask 查路由装饰器与 request，FastAPI 查路径参数和 Pydantic 模型。用相同缺失编号比较状态码。
+
+[回看讲解](#learn-b0501)
+
+</details>
+
+<a id="try-b0502"></a>
+
+### Django
+
+给 Django 列表新增只看可借选项，确保过滤不会让真实的详情链接失效。
+
+<details>
+<summary>核对做法与结果</summary>
+
+读取 request.GET，在 QuerySet 上加 stock__gt=0。使用命名 URL 与模板生成链接。测试有货与无货两条数据，过滤后列表只显示前者，合法详情仍能单独访问。
+
+[回看讲解](#learn-b0502)
+
+</details>
 
 ---
 

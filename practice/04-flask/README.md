@@ -6,6 +6,16 @@
 
 **实测**　Flask 3.1、pytest 9。八项测试，另用真实 HTTP 请求验证借完后冲突
 
+<details>
+<summary>本章文件 · 4 份</summary>
+
+- [app.py](app.py)
+- [requirements.txt](requirements.txt)
+- [test_app.py](test_app.py)
+- [trial.py](trial.py)
+
+</details>
+
 <a id="learn-b0503"></a>
 
 <details>
@@ -13,7 +23,7 @@
 
 **Flask**　轻量 WSGI 框架。用装饰器把 URL 规则绑定给 Python 视图函数，再由框架把函数返回值变成 HTTP 响应。数据库访问方式可自行选择。
 
-[flask.palletsprojects.com](https://flask.palletsprojects.com/en/stable/quickstart/)
+[flask.palletsprojects.com](https://flask.palletsprojects.com/en/stable/quickstart/)　·　[独立练习](#try-b0503)
 
 </details>
 
@@ -25,7 +35,7 @@ python -m pytest -q
 python -m flask --app app:create_app run --host 127.0.0.1 --port 8384 --without-threads
 ```
 
-另开一个终端在同一目录执行 `python trial.py`。第一次请求借 2 本，应为 201，剩余 0；第二次请求借 1 本，返回 409。打开 `http://127.0.0.1:8384/books/1` 再读一次。若重复试验，两次都会冲突，重启进程可重置本章样本。
+另开一个终端在同一目录执行 `python trial.py`。第一次请求借 2 本，应为 201，剩余 0。第二次请求借 1 本，返回 409。打开 `http://127.0.0.1:8384/books/1` 再读一次。若重复试验，两次都会冲突，重启进程可重置本章样本。
 
 **[app.py](app.py)**
 
@@ -100,15 +110,15 @@ for count in [2, 1]:
 
 **后端测试（Backend Testing）**　按风险和依赖范围组织验证。业务规则可在进程内快速检查，持久化与事务需要验证真实协作，关键用户流程还要确认对外可观察的结果。
 
-[Spring 文档 · 1](https://docs.spring.io/spring-framework/reference/testing.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html)
+[Spring 文档 · 1](https://docs.spring.io/spring-framework/reference/testing.html)　·　[Spring 文档 · 2](https://docs.spring.io/spring-boot/reference/testing/spring-boot-applications.html)　·　[独立练习](#try-b0801)
 
 **单元测试（Unit Testing）**　隔离一个函数或对象，在可控输入下检查输出和必要的副作用。用测试替身代替外部依赖，使失败能指向具体业务规则。
 
-[Spring 文档](https://docs.spring.io/spring-framework/reference/testing/unit.html)
+[Spring 文档](https://docs.spring.io/spring-framework/reference/testing/unit.html)　·　[独立练习](#try-b0802)
 
 **pytest（PyTest，Python）**　测试函数可按参数名请求 fixture，由 pytest 准备数据或资源。使用 `yield` 的 fixture 可把清理逻辑安排在测试结束后执行。
 
-[docs.pytest.org](https://docs.pytest.org/en/stable/how-to/fixtures.html)
+[docs.pytest.org](https://docs.pytest.org/en/stable/how-to/fixtures.html)　·　[独立练习](#try-b0804)
 
 </details>
 
@@ -160,6 +170,70 @@ def test_invalid(client):
 </details>
 
 [应用工厂](https://flask.palletsprojects.com/en/stable/patterns/appfactories/) · [Flask 测试客户端](https://flask.palletsprojects.com/en/stable/testing/) · [pytest 参数化](https://docs.pytest.org/en/stable/how-to/parametrize.html) · [fixture](https://docs.pytest.org/en/stable/how-to/fixtures.html)
+
+## 分项练习
+
+先合上示例，完成下列改写或推演，再展开核对。每次保留一份能证明结果的记录，例如测试输出、前后对照或时序图。
+
+<a id="try-b0503"></a>
+
+### Flask
+
+对 Flask 借阅入口分别发送非 JSON、布尔数量、超库存和合法数量。
+
+<details>
+<summary>核对做法与结果</summary>
+
+按处理顺序核对 415、400、409、201。每次失败后读取库存应不变。通过 create_app 建干净实例，避免前一轮成功借阅污染后续测试。
+
+[回看讲解](#learn-b0503)
+
+</details>
+
+<a id="try-b0801"></a>
+
+### 后端测试（Backend Testing）
+
+为借阅规则写一张测试表，同时覆盖业务返回、状态变更与恢复。
+
+<details>
+<summary>核对做法与结果</summary>
+
+至少有合法扣减、非法数据、书号不存在、库存不足四行。每行写请求前库存、返回码与请求后库存。模拟异常时加入事务回滚或不产生借阅记录的证明。
+
+[回看讲解](#learn-b0801)
+
+</details>
+
+<a id="try-b0802"></a>
+
+### 单元测试（Unit Testing）
+
+不启动 Flask，单独检验 validate_count 对 True、1、3、4 和字符串 2 的处理。
+
+<details>
+<summary>核对做法与结果</summary>
+
+预期依次为假、真、真、假、假。Python 布尔值是整数的子类，此处用精确类型检查排除它。该测试只证明数值规则，路由和 JSON 解析需要额外验证。
+
+[回看讲解](#learn-b0802)
+
+</details>
+
+<a id="try-b0804"></a>
+
+### pytest（PyTest，Python）
+
+把五组数量边界写成 pytest 参数化用例，让库存测试各自有干净应用。
+
+<details>
+<summary>核对做法与结果</summary>
+
+用 mark.parametrize 给出输入与预期，fixture 每次创建新应用与测试客户端。用 -k 筛选一轮再全量运行。交换用例顺序后结果不变，失败时能定位具体参数。
+
+[回看讲解](#learn-b0804)
+
+</details>
 
 ---
 

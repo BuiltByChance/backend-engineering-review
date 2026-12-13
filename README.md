@@ -6,7 +6,17 @@
 
 **选一条路线**　想先完成 API，可直接做第 4、5 章。想把服务器、网页和数据库连起来，先做第 1、3 章。排查并发库存就对照第 5、6 章的写入边界。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/backend-engineering-review/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[系列目录](https://github.com/BuiltByChance/web-protocols-review)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/backend-engineering-review/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/backend-engineering-review/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+
+**6 章 · 22 个条目 · 22 道分项练习与对应解法 · 1 项综合验收**
+
+## 第一次动手
+
+从仓库下载 ZIP 并解压。准备 Python 3，进入 [practice/02-cli](practice/02-cli/README.md)。
+
+`python report.py loans.tsv`
+
+**通过条件**　101 共 5 本，102 共 1 本。再用 Perl 交叉核对。
 
 ## 从单体站点到可自动验收的图书服务
 
@@ -36,52 +46,16 @@
 
 每章开头注明实际验证的环境和边界。章内可展开概念回顾和原始资料。示例使用练习数据，真实系统还需根据版本、权限、容量与部署环境核对。
 
----
+**离线复习**　解压后打开 `workshop.html`，可按关键词找讲解、复制代码、做题并在本机记录进度。首次装依赖和查阅外部资料可能需要网络。
 
-以下保留原有的知识速查、离线自测与独立小实验。
+## 接着练
 
-## 后端框架与服务设计复习笔记
+[12　关系型、文档型与分布式数据库](https://github.com/BuiltByChance/data-systems-review)　·　[11　微服务、网关与反向代理](https://github.com/BuiltByChance/distributed-services-practice)
 
-**8 章 · 66 个复习条目 · 66 道自测题 · 1 个可运行实验**
+[跨专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)　·　[双窗口综合项目](https://github.com/BuiltByChance/web-protocols-review/blob/main/practice/project/README.md)
 
-两位读者同时借最后一本书。把入口路由、业务规则、事务、异常处理和自动化测试串起来，看看每一层应该保证什么。
+## 补充速查 · 后端框架与服务设计
 
-[下载单文件离线手册](https://github.com/BuiltByChance/backend-engineering-review/raw/refs/heads/main/review.html)　·　[按词查找](index.md)　·　[闭卷自测](quiz.md)　·　[动手实验](lab/README.md)　·　[下载全卷 ZIP](https://github.com/BuiltByChance/backend-engineering-review/archive/refs/heads/main.zip)
+这里保留跨专题的 66 条知识速查。每个词条都能跳转到配套的完整练习。
 
-### 按问题选章
-
-| 章节 | 先试着回答 | 条目 |
-| --- | --- | ---: |
-| [01　单体应用与经典 Web 技术栈](notes/01-stack.md) | 读者打开图书详情时，谁接收请求，谁读取库存，谁决定返回哪些文字？ | 11 |
-| [02　从 Java 源码到服务端生成的 HTML](notes/02-java-web.md) | 部署一个 Java 网站时，哪些文件随应用发布，哪些内容会真正传到浏览器？ | 6 |
-| [03　Spring 如何把对象连成一个应用](notes/03-spring.md) | 一次借阅请求经过哪些对象？哪些对象在启动时创建，哪些行为等到请求到来才执行？ | 8 |
-| [04　Node.js Web 框架与实时事件](notes/04-node.md) | 一个 Node.js 应用收到 HTTP 请求后，哪些步骤由运行时处理，哪些由框架和业务代码处理？ | 9 |
-| [05　用 Python 与 Go 编写图书接口](notes/05-python-go.md) | 收到格式有误的图书编号时，哪一步会终止处理，数据库还会被查询吗？ | 5 |
-| [06　微服务、远程调用与局部故障](notes/06-services.md) | 借阅服务请求库存服务后超时，究竟是扣减失败、响应丢失，还是处理仍在进行？ | 11 |
-| [07　对象、SQL 与事务边界](notes/07-orm.md) | 把图书对象的库存改成零之后，其他数据库连接能立刻看到这个变化吗？ | 7 |
-| [08　从借阅规则到完整流程的测试](notes/08-tests.md) | 一次“借书成功”需要哪些证据，才能说明库存、借阅记录和页面状态相互一致？ | 9 |
-
-### 动手验证 · [最后一本书与重复申请](lab/README.md)
-
-并发申请、回滚和重复请求都可在临时数据库里复现。下载仓库并解压，在仓库根目录运行 `python lab/demo.py`。只用 Python 3 标准库，建议使用 Python 3.10 或更高版本。
-
-### 分三轮复习
-
-1. **第一次阅读**　从目录中选一个不会回答的问题。读完一章，借助章末场景，把每个名词放回实际流程。
-2. **隔天复述**　做对应章节的[折叠自测](quiz.md)。从 HTTP 路由画到事务提交。给校验、并发控制、失败重试、日志和通知标注职责，并分别列出单元与集成测试。
-3. **一周后检验**　先做下方综合题，再运行实验。改一个输入，解释输出为何改变。
-
-#### 通知服务失联时，能否把已经成功提交的借阅单也当作失败？
-
-<details>
-<summary>查看一种可行的回答</summary>
-
-先明确借阅提交与通知的边界。借阅结果以已提交的记录为准，通知可通过可靠事件异步重试，并单独提示状态。对通知依赖可限时、熔断；对库存和借阅写入仍须保持事务和幂等。
-
-</details>
-
-### 离线与来源
-
-把 `review.html` 下载到本地，用浏览器打开即可搜索、切换自测、标记掌握程度。进度仅保存在当前浏览器可用的本地存储中，换设备或移动文件后可能无法沿用。打开外部资料需要联网。
-
-每个条目都附有项目文档、标准、原始论文或维护团队的技术资料。示例用于说明工作机制，具体参数与默认行为请按使用版本核对。
+[词条索引](index.md)　·　[概念自测](quiz.md)　·　[离线速查](https://github.com/BuiltByChance/backend-engineering-review/raw/refs/heads/main/review.html)　·　[小实验 · 最后一本书与重复申请](lab/README.md)
