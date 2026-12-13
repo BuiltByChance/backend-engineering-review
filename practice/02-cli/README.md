@@ -1,6 +1,6 @@
 # 02　Perl 与 Python 核对借阅流水
 
-[← 上一章](../01-stack/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-django/README.md)
+[← 上一章](../01-stack/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-django/README.md)
 
 **验收目标**　从参数取得文件，逐行解析、按书号聚合，在格式错误时拒绝给出不完整的统计。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-b0110"></a><a id="learn-b0111"></a>
+
+**先读懂这一步**　[Perl](../../learn/perl.md)　·　[Python](../../learn/python.md)
 
 <details>
 <summary>先修回顾与原始资料 · Perl / Python</summary>
@@ -158,4 +160,4 @@ with 管理文件生命周期，enumerate 从第 2 行开始保留文件位置�
 
 ---
 
-[← 上一章](../01-stack/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-django/README.md)
+[← 上一章](../01-stack/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-02)　·　[下一章 →](../03-django/README.md)

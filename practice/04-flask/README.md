@@ -1,6 +1,6 @@
 # 04　Flask 与 pytest 把借阅规则写成可以重复验证的 API
 
-[← 上一章](../03-django/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-fastapi/README.md)
+[← 上一章](../03-django/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-fastapi/README.md)
 
 **验收目标**　编写 GET 与 POST 视图，隔离每条测试的库存，验证失败请求不会意外扣减。
 
@@ -17,6 +17,8 @@
 </details>
 
 <a id="learn-b0503"></a>
+
+**先读懂这一步**　[Flask](../../learn/flask.md)
 
 <details>
 <summary>先修回顾与原始资料 · Flask</summary>
@@ -104,6 +106,8 @@ for count in [2, 1]:
 ## 用 pytest 分清单元和接口测试
 
 <a id="learn-b0801"></a><a id="learn-b0802"></a><a id="learn-b0804"></a>
+
+**先读懂这一步**　[后端测试](../../learn/backend-testing.md)　·　[单元测试](../../learn/unit-testing.md)　·　[pytest](../../learn/pytest.md)
 
 <details>
 <summary>先修回顾与原始资料 · 后端测试 / 单元测试 / pytest</summary>
@@ -237,4 +241,4 @@ def test_invalid(client):
 
 ---
 
-[← 上一章](../03-django/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-fastapi/README.md)
+[← 上一章](../03-django/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-04)　·　[下一章 →](../05-fastapi/README.md)

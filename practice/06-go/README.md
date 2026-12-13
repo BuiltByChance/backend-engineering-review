@@ -1,6 +1,6 @@
 # 06　Go 用标准库写服务，验证 20 次并发借阅
 
-[← 上一章](../05-fastapi/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)
+[← 上一章](../05-fastapi/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)
 
 **验收目标**　从模块、结构体和 Handler 写到并发验证，保证单进程内两本库存只会发放两次。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-b0505"></a>
+
+**先读懂这一步**　[Go 语言](../../learn/go.md)
 
 <details>
 <summary>先修回顾与原始资料 · Go 语言</summary>
@@ -194,4 +196,4 @@ NewRequest 创建模拟服务端请求，Recorder 记录响应，ServeHTTP 让�
 
 ---
 
-[← 上一章](../05-fastapi/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)
+[← 上一章](../05-fastapi/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-06)

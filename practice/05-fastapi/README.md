@@ -1,6 +1,6 @@
 # 05　FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交
 
-[← 上一章](../04-flask/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-go/README.md)
+[← 上一章](../04-flask/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-go/README.md)
 
 **验收目标**　定义输入约束，原子扣减库存，失败时回滚，用浏览器确认刷新后仍能看到真实库存。
 
@@ -19,6 +19,8 @@
 </details>
 
 <a id="learn-b0504"></a>
+
+**先读懂这一步**　[FastAPI](../../learn/fastapi.md)
 
 <details>
 <summary>先修回顾与原始资料 · FastAPI</summary>
@@ -102,6 +104,8 @@ app = create_app()
 
 <a id="learn-b0704"></a>
 
+**先读懂这一步**　[SQLAlchemy](../../learn/sqlalchemy.md)
+
 <details>
 <summary>先修回顾与原始资料 · SQLAlchemy</summary>
 
@@ -163,6 +167,8 @@ Engine 管理数据库连接来源。Book 和 Loan 描述行与对象的映射�
 ## 集成测试检查数据确实写进去了
 
 <a id="learn-b0805"></a>
+
+**先读懂这一步**　[集成测试](../../learn/integration-testing.md)
 
 <details>
 <summary>先修回顾与原始资料 · 集成测试</summary>
@@ -232,6 +238,8 @@ def test_rollback(tmp_path, monkeypatch):
 ## 从按钮到数据库，再从服务器读回
 
 <a id="learn-b0806"></a>
+
+**先读懂这一步**　[端到端测试](../../learn/e2e-testing.md)
 
 <details>
 <summary>先修回顾与原始资料 · 端到端测试</summary>
@@ -374,4 +382,4 @@ with TemporaryDirectory() as tmp, socket.socket() as sock:
 
 ---
 
-[← 上一章](../04-flask/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-go/README.md)
+[← 上一章](../04-flask/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-05)　·　[下一章 →](../06-go/README.md)

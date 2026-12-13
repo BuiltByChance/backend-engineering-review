@@ -1,6 +1,6 @@
 # 服务端开发与测试 · 自测
 
-[回到专题首页](../README.md)　·　[按词找练习](index.md)
+[从头学](../learn/README.md)　·　[基础语法](../learn/basics/README.md)　·　[回到专题首页](../README.md)　·　[按词找练习](index.md)
 
 先回答，再展开核对。能解释原理后，回到对应小节，改动一个输入或条件，预测并检查结果。
 
@@ -15,7 +15,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[单体架构（Monolithic Architecture）](01-stack/README.md#learn-b0101)**　把多个业务模块放在同一个应用中，作为一个整体构建和发布。模块之间可以通过进程内函数调用协作，代码仍然可以分层。
+**[单体架构（Monolithic Architecture）](../learn/monolith.md)**　把多个业务模块放在同一个应用中，作为一个整体构建和发布。模块之间可以通过进程内函数调用协作，代码仍然可以分层。
 
 目录、借阅和通知模块一起打成一个包。修改通知文案后，发布流程会替换整份应用。
 
@@ -30,7 +30,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Web 技术栈（Technology Stack）](01-stack/README.md#learn-b0102)**　技术栈指实现和运行一套应用所组合的技术。可以沿请求依次标出操作系统、Web 服务器、应用语言或运行环境、数据存储的职责。
+**[Web 技术栈（Technology Stack）](../learn/web-stack.md)**　技术栈指实现和运行一套应用所组合的技术。可以沿请求依次标出操作系统、Web 服务器、应用语言或运行环境、数据存储的职责。
 
 同一套借阅规则既能在 PHP 中实现，也能改写成 Python 服务，两者都可以访问 MySQL。
 
@@ -45,7 +45,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[LAMP](01-stack/README.md#learn-b0103)**　经典组合由 Linux、Apache、MySQL 和 PHP 构成。Apache 接入 HTTP，PHP 执行业务逻辑，MySQL 保存结构化数据，Linux 提供运行环境。
+**[LAMP](../learn/lamp.md)**　经典组合由 Linux、Apache、MySQL 和 PHP 构成。Apache 接入 HTTP，PHP 执行业务逻辑，MySQL 保存结构化数据，Linux 提供运行环境。
 
 图书页面的 HTML 来自 PHP 查询结果。封面文件若由 Apache 直接返回，这次图片请求就不用查询 MySQL。
 
@@ -60,7 +60,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[WAMP](01-stack/README.md#learn-b0104)**　把 Windows 用作主机操作系统，搭配 Apache、MySQL 和 PHP。Wampserver 是把这些组件及其管理工具集成在一起的一种发行包。
+**[WAMP](../learn/wamp.md)**　把 Windows 用作主机操作系统，搭配 Apache、MySQL 和 PHP。Wampserver 是把这些组件及其管理工具集成在一起的一种发行包。
 
 开发机上可以在多个 PHP 版本之间切换，观察同一段借阅代码能否随目标版本运行。
 
@@ -75,7 +75,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[MySQL](01-stack/README.md#learn-b0108)**　关系数据库通过 SQL 操作表。使用 InnoDB 时，可把多条数据修改放进同一个显式事务，再选择整体提交或回滚。
+**[MySQL](../learn/mysql.md)**　关系数据库通过 SQL 操作表。使用 InnoDB 时，可把多条数据修改放进同一个显式事务，再选择整体提交或回滚。
 
 开启事务后扣减一本库存，再写一条借阅记录。第二步失败时应用主动执行 `ROLLBACK`，撤销本次扣减。
 
@@ -90,7 +90,7 @@
 <details>
 <summary>展开核对</summary>
 
-**[Linux](01-stack/README.md#learn-b0105)**　Linux 内核管理进程、内存和设备。服务器发行版在此基础上提供用户空间工具，应用和数据库进程共同使用主机资源。
+**[Linux](../learn/linux.md)**　Linux 内核管理进程、内存和设备。服务器发行版在此基础上提供用户空间工具，应用和数据库进程共同使用主机资源。
 
 在 cgroup v2 中为报表进程组设置 `cpu.max` 预算，观察限额生效时批处理用时的变化。
 
@@ -105,7 +105,7 @@ CPU 配额限制一个周期内可用的处理时间。磁盘写入和内存占�
 <details>
 <summary>展开核对</summary>
 
-**[Windows](01-stack/README.md#learn-b0106)**　Windows 可以通过服务控制管理器管理后台程序。服务可配置为随系统启动，并在指定账户下运行，无须保持交互式桌面会话。
+**[Windows](../learn/windows.md)**　Windows 可以通过服务控制管理器管理后台程序。服务可配置为随系统启动，并在指定账户下运行，无须保持交互式桌面会话。
 
 把 Apache 注册成自动启动的服务。重启后，即使开发者尚未登录，服务也能按配置启动并监听端口。
 
@@ -120,7 +120,7 @@ CPU 配额限制一个周期内可用的处理时间。磁盘写入和内存占�
 <details>
 <summary>展开核对</summary>
 
-**[PHP](01-stack/README.md#learn-b0109)**　PHP 可在服务器端执行嵌入模板的代码，将表达式结果与模板文本组合成响应。配置正确时，浏览器收到的是输出内容。
+**[PHP](../learn/php.md)**　PHP 可在服务器端执行嵌入模板的代码，将表达式结果与模板文本组合成响应。配置正确时，浏览器收到的是输出内容。
 
 在 HTML 文本位置写 `<?= htmlspecialchars($title) ?>`。书名包含 `A & B` 时，源代码中会出现 `A &amp; B`，页面显示原书名。
 
@@ -135,7 +135,7 @@ CPU 配额限制一个周期内可用的处理时间。磁盘写入和内存占�
 <details>
 <summary>展开核对</summary>
 
-**[Apache HTTP Server（Apache Web Server）](01-stack/README.md#learn-b0107)**　Web 服务器先按地址和端口确定一组候选虚拟主机，再根据请求主机名匹配站点。站点可以配置不同的文档根目录或处理程序。
+**[Apache HTTP Server（Apache Web Server）](../learn/apache-httpd.md)**　Web 服务器先按地址和端口确定一组候选虚拟主机，再根据请求主机名匹配站点。站点可以配置不同的文档根目录或处理程序。
 
 `books.example.org` 和 `help.example.org` 解析到同一地址。各自设置 `ServerName` 和 `DocumentRoot` 后，访问相同路径也可返回不同首页。
 
@@ -154,7 +154,7 @@ CPU 配额限制一个周期内可用的处理时间。磁盘写入和内存占�
 <details>
 <summary>展开核对</summary>
 
-**[Perl](02-cli/README.md#learn-b0110)**　Perl 是通用脚本语言，常用于处理文本和维护早期 Web 应用。命令行选项 `-n` 可以为输入逐行建立循环，`-e` 指定待执行的代码。
+**[Perl](../learn/perl.md)**　Perl 是通用脚本语言，常用于处理文本和维护早期 Web 应用。命令行选项 `-n` 可以为输入逐行建立循环，`-e` 指定待执行的代码。
 
 在 Bash 中运行 `perl -ne 'print if /OVERDUE/' loans.log`，输出包含大写标记的日志行。
 
@@ -169,7 +169,7 @@ CPU 配额限制一个周期内可用的处理时间。磁盘写入和内存占�
 <details>
 <summary>展开核对</summary>
 
-**[Python](02-cli/README.md#learn-b0111)**　Python 用模块组织可复用函数和类型。把业务计算写进独立模块，可供 Web 请求处理器和定时任务共同调用。
+**[Python](../learn/python.md)**　Python 用模块组织可复用函数和类型。把业务计算写进独立模块，可供 Web 请求处理器和定时任务共同调用。
 
 在 `loans.py` 定义 `due_date`，两个入口都执行 `from loans import due_date`，相同输入按同一套规则计算到期日。
 
@@ -188,7 +188,7 @@ CPU 配额限制一个周期内可用的处理时间。磁盘写入和内存占�
 <details>
 <summary>展开核对</summary>
 
-**[Python Web 框架](03-django/README.md#learn-b0501)**　把服务器收到的请求分派到 Python 函数或类，并用其返回值构造响应。WSGI 规定传统同步应用与服务器的接口，ASGI 用异步消息接口支持更丰富的连接类型。
+**[Python Web 框架](../learn/python-web.md)**　把服务器收到的请求分派到 Python 函数或类，并用其返回值构造响应。WSGI 规定传统同步应用与服务器的接口，ASGI 用异步消息接口支持更丰富的连接类型。
 
 Flask 应用可以交给 WSGI 服务器运行。需要原生处理 WebSocket 会话时，可采用支持该连接协议的 ASGI 服务器与应用。
 
@@ -203,7 +203,7 @@ Flask 应用可以交给 WSGI 服务器运行。需要原生处理 WebSocket 会
 <details>
 <summary>展开核对</summary>
 
-**[Django](03-django/README.md#learn-b0502)**　整合 URL 分派、视图、模板、模型和管理后台。URL 配置按声明顺序尝试匹配，命中后把请求及捕获的参数交给对应视图。
+**[Django](../learn/django.md)**　整合 URL 分派、视图、模板、模型和管理后台。URL 配置按声明顺序尝试匹配，命中后把请求及捕获的参数交给对应视图。
 
 声明 `path("books/<int:pk>/", detail)` 后，访问 `/books/42/` 时视图得到整数 `42`，可据此查询图书模型并渲染模板。
 
@@ -222,7 +222,7 @@ Flask 应用可以交给 WSGI 服务器运行。需要原生处理 WebSocket 会
 <details>
 <summary>展开核对</summary>
 
-**[Flask](04-flask/README.md#learn-b0503)**　轻量 WSGI 框架。用装饰器把 URL 规则绑定给 Python 视图函数，再由框架把函数返回值变成 HTTP 响应。数据库访问方式可自行选择。
+**[Flask](../learn/flask.md)**　轻量 WSGI 框架。用装饰器把 URL 规则绑定给 Python 视图函数，再由框架把函数返回值变成 HTTP 响应。数据库访问方式可自行选择。
 
 `@app.get("/books/<int:book_id>")` 要求这段路径符合整数规则。若只有此路由，请求 `/books/abc` 时将得到 404，视图不会执行。
 
@@ -237,7 +237,7 @@ Flask 应用可以交给 WSGI 服务器运行。需要原生处理 WebSocket 会
 <details>
 <summary>展开核对</summary>
 
-**[后端测试（Backend Testing）](04-flask/README.md#learn-b0801)**　按风险和依赖范围组织验证。业务规则可在进程内快速检查，持久化与事务需要验证真实协作，关键用户流程还要确认对外可观察的结果。
+**[后端测试（Backend Testing）](../learn/backend-testing.md)**　按风险和依赖范围组织验证。业务规则可在进程内快速检查，持久化与事务需要验证真实协作，关键用户流程还要确认对外可观察的结果。
 
 先验证零库存时拒绝借阅，再通过数据库检查失败是否回滚，最后从读者页面确认失败后仍没有新增记录。
 
@@ -252,7 +252,7 @@ Flask 应用可以交给 WSGI 服务器运行。需要原生处理 WebSocket 会
 <details>
 <summary>展开核对</summary>
 
-**[单元测试（Unit Testing）](04-flask/README.md#learn-b0802)**　隔离一个函数或对象，在可控输入下检查输出和必要的副作用。用测试替身代替外部依赖，使失败能指向具体业务规则。
+**[单元测试（Unit Testing）](../learn/unit-testing.md)**　隔离一个函数或对象，在可控输入下检查输出和必要的副作用。用测试替身代替外部依赖，使失败能指向具体业务规则。
 
 让库存替身返回零，调用借阅服务，断言结果为“不可借”且保存借阅记录的函数从未被调用。
 
@@ -267,7 +267,7 @@ Flask 应用可以交给 WSGI 服务器运行。需要原生处理 WebSocket 会
 <details>
 <summary>展开核对</summary>
 
-**[pytest（PyTest，Python）](04-flask/README.md#learn-b0804)**　测试函数可按参数名请求 fixture，由 pytest 准备数据或资源。使用 `yield` 的 fixture 可把清理逻辑安排在测试结束后执行。
+**[pytest（PyTest，Python）](../learn/pytest.md)**　测试函数可按参数名请求 fixture，由 pytest 准备数据或资源。使用 `yield` 的 fixture 可把清理逻辑安排在测试结束后执行。
 
 给每个测试准备初始库存为一的内存仓库，先运行成功借阅用例，再运行库存不足用例，两个测试分别设置自己的初始状态。
 
@@ -286,7 +286,7 @@ Flask 应用可以交给 WSGI 服务器运行。需要原生处理 WebSocket 会
 <details>
 <summary>展开核对</summary>
 
-**[FastAPI](05-fastapi/README.md#learn-b0504)**　使用 Python 类型标注描述输入，借助 Pydantic 对参数进行解析与校验，并能把参数约束写入自动生成的 API 文档。
+**[FastAPI](../learn/fastapi.md)**　使用 Python 类型标注描述输入，借助 Pydantic 对参数进行解析与校验，并能把参数约束写入自动生成的 API 文档。
 
 路由 `/books/{book_id}` 声明 `book_id: int` 时，`42` 会转换成整数。传入 `abc` 默认得到 422 校验错误，处理函数不会执行。
 
@@ -301,7 +301,7 @@ Flask 应用可以交给 WSGI 服务器运行。需要原生处理 WebSocket 会
 <details>
 <summary>展开核对</summary>
 
-**[SQLAlchemy（Python）](05-fastapi/README.md#learn-b0704)**　ORM 层通过 `Session` 管理对象身份、待写入的变更和事务。刷新将变更发送给数据库，提交完成事务，回滚则撤销未提交的写入。
+**[SQLAlchemy（Python）](../learn/sqlalchemy.md)**　ORM 层通过 `Session` 管理对象身份、待写入的变更和事务。刷新将变更发送给数据库，提交完成事务，回滚则撤销未提交的写入。
 
 在既有会话中使用 `with session.begin()` 包裹扣库存和新增借阅。正常退出时提交，异常传播出该代码块时回滚。
 
@@ -316,7 +316,7 @@ Flask 应用可以交给 WSGI 服务器运行。需要原生处理 WebSocket 会
 <details>
 <summary>展开核对</summary>
 
-**[集成测试（Integration Testing）](05-fastapi/README.md#learn-b0805)**　让多个实际组件共同运行，检查接口契约、对象装配、数据库映射及事务等边界。选择真实依赖的范围取决于本次要验证的行为。
+**[集成测试（Integration Testing）](../learn/integration-testing.md)**　让多个实际组件共同运行，检查接口契约、对象装配、数据库映射及事务等边界。选择真实依赖的范围取决于本次要验证的行为。
 
 接入隔离的测试数据库，让扣库存成功后写借阅记录时触发受控异常。待业务事务结束，用新事务读取库存，期望仍为一。
 
@@ -331,7 +331,7 @@ Flask 应用可以交给 WSGI 服务器运行。需要原生处理 WebSocket 会
 <details>
 <summary>展开核对</summary>
 
-**[端到端测试（E2E，End-to-End Testing）](05-fastapi/README.md#learn-b0806)**　从用户入口操作系统，穿过页面、服务和存储，验证关键任务能否完成。应优先选择少量价值高、跨组件的路径。
+**[端到端测试（E2E，End-to-End Testing）](../learn/e2e-testing.md)**　从用户入口操作系统，穿过页面、服务和存储，验证关键任务能否完成。应优先选择少量价值高、跨组件的路径。
 
 用浏览器以测试读者身份借书，等待成功提示。刷新后打开“我的借阅”，确认目标书名仍然出现，并核对数量。
 
@@ -350,7 +350,7 @@ Flask 应用可以交给 WSGI 服务器运行。需要原生处理 WebSocket 会
 <details>
 <summary>展开核对</summary>
 
-**[Go 语言（Golang）](06-go/README.md#learn-b0505)**　静态类型的编译型语言。标准库 `net/http` 定义了处理器接口，函数可以接收响应写入器与请求对象，完成路由处理和响应输出。
+**[Go 语言（Golang）](../learn/go.md)**　静态类型的编译型语言。标准库 `net/http` 定义了处理器接口，函数可以接收响应写入器与请求对象，完成路由处理和响应输出。
 
 使用 `http.HandleFunc` 注册图书查询函数后，多个客户端可并发进入处理逻辑。每次请求的编号适合保存在函数局部变量中。
 

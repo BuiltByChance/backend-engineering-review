@@ -1,5 +1,9 @@
 # 服务端开发与测试实战笔记
 
+从自己电脑启动一个程序开始。读者请求一本书，跟着它走过路由、处理函数、数据和测试。
+
+**第一次学**　[从保存文件、运行命令开始](learn/basics/README.md)　·　[第 1 篇　Web 技术栈里的每一层在一次查书时做了什么](learn/web-stack.md)　·　[全部 22 篇讲解](learn/README.md)
+
 从一次图书查询出发，先给 Linux 和 Windows 准备服务，再处理一份离线借阅流水。然后用 Django 做页面、Flask 写请求规则、FastAPI 与 SQLAlchemy 实现持久化，最后用 Go 验收并发请求。每个目录自成一份实验。
 
 **先修与工具**　能读 HTTP 状态码，了解变量、函数和基本 SQL。第 1、2、6 章的运行环境分别列在章内。Python 章节推荐 3.13。在每个 Python 章节目录运行 `python -m venv .venv`，新终端先激活对应环境。PowerShell 使用 `.\.venv\Scripts\Activate.ps1`，Bash 使用 `source .venv/bin/activate`。也可直接用该目录内的 Python 可执行文件替代命令中的 python。练习环境、数据库与口令仅保留在本机。
@@ -9,6 +13,34 @@
 [下载源码与笔记 ZIP](https://github.com/BuiltByChance/backend-engineering-review/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/backend-engineering-review/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
 **6 章 · 22 个条目 · 22 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
+
+## 按技术从头看
+
+先看讲解中的例子，合上答案自己改一个条件，再到配套实作对照源码。
+
+**01　从浏览器请求到 MySQL，搭好第一套查询站**
+
+[Web 技术栈](learn/web-stack.md)　·　[单体架构](learn/monolith.md)　·　[Linux](learn/linux.md)　·　[Windows](learn/windows.md)　·　[PHP](learn/php.md)　·　[Apache HTTP Server](learn/apache-httpd.md)　·　[MySQL](learn/mysql.md)　·　[LAMP](learn/lamp.md)　·　[WAMP](learn/wamp.md)
+
+**02　Perl 与 Python 核对借阅流水**
+
+[Python](learn/python.md)　·　[Perl](learn/perl.md)
+
+**03　Django 从模型和迁移生成可点击的图书目录**
+
+[Python Web 框架](learn/python-web.md)　·　[Django](learn/django.md)
+
+**04　Flask 与 pytest 把借阅规则写成可以重复验证的 API**
+
+[Flask](learn/flask.md)　·　[后端测试](learn/backend-testing.md)　·　[单元测试](learn/unit-testing.md)　·　[pytest](learn/pytest.md)
+
+**05　FastAPI 和 SQLAlchemy 让库存扣减与借阅记录一起提交**
+
+[SQLAlchemy](learn/sqlalchemy.md)　·　[FastAPI](learn/fastapi.md)　·　[集成测试](learn/integration-testing.md)　·　[端到端测试](learn/e2e-testing.md)
+
+**06　Go 用标准库写服务，验证 20 次并发借阅**
+
+[Go 语言](learn/go.md)
 
 ## 第一次动手
 

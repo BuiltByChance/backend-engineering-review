@@ -1,6 +1,6 @@
 # 01　从浏览器请求到 MySQL，搭好第一套查询站
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-cli/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-cli/README.md)
 
 **验收目标**　把 Web 根目录、PHP 处理器、数据库连接和读权限逐层接通，凭返回码定位故障。
 
@@ -16,6 +16,8 @@
 </details>
 
 <a id="learn-b0101"></a><a id="learn-b0102"></a><a id="learn-b0103"></a><a id="learn-b0104"></a>
+
+**先读懂这一步**　[单体架构](../../learn/monolith.md)　·　[Web 技术栈](../../learn/web-stack.md)　·　[LAMP](../../learn/lamp.md)　·　[WAMP](../../learn/wamp.md)
 
 <details>
 <summary>先修回顾与原始资料 · 单体架构 / Web 技术栈 / LAMP / WAMP</summary>
@@ -45,6 +47,8 @@
 ## 先独立验证数据
 
 <a id="learn-b0108"></a>
+
+**先读懂这一步**　[MySQL](../../learn/mysql.md)
 
 <details>
 <summary>先修回顾与原始资料 · MySQL</summary>
@@ -82,6 +86,8 @@ mysql -h localhost -u books_lab_reader -p books_lab_08
 ## Linux 与 Windows 分别准备入口
 
 <a id="learn-b0105"></a><a id="learn-b0106"></a>
+
+**先读懂这一步**　[Linux](../../learn/linux.md)　·　[Windows](../../learn/windows.md)
 
 <details>
 <summary>先修回顾与原始资料 · Linux / Windows</summary>
@@ -121,6 +127,8 @@ php -S 127.0.0.1:8380 -t public
 ## 入口文件逐段阅读
 
 <a id="learn-b0109"></a>
+
+**先读懂这一步**　[PHP](../../learn/php.md)
 
 <details>
 <summary>先修回顾与原始资料 · PHP</summary>
@@ -178,6 +186,8 @@ if (!$book) {
 ## 换成 Apache
 
 <a id="learn-b0107"></a>
+
+**先读懂这一步**　[Apache HTTP Server](../../learn/apache-httpd.md)
 
 <details>
 <summary>先修回顾与原始资料 · Apache HTTP Server</summary>
@@ -373,4 +383,4 @@ filter_input 校验失败应 400，不存在应 404，正常为 200。用 PDO �
 
 ---
 
-[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-cli/README.md)
+[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-01)　·　[下一章 →](../02-cli/README.md)

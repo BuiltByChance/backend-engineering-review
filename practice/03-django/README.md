@@ -1,6 +1,6 @@
 # 03　Django 从模型和迁移生成可点击的图书目录
 
-[← 上一章](../02-cli/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-flask/README.md)
+[← 上一章](../02-cli/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-flask/README.md)
 
 **验收目标**　从空数据库建立列表和详情页，并确认命名路由、模板转义和 404 均按预期工作。
 
@@ -24,6 +24,8 @@
 </details>
 
 <a id="learn-b0501"></a><a id="learn-b0502"></a>
+
+**先读懂这一步**　[Python Web 框架](../../learn/python-web.md)　·　[Django](../../learn/django.md)
 
 <details>
 <summary>先修回顾与原始资料 · Python Web 框架 / Django</summary>
@@ -193,4 +195,4 @@ TestCase 使用测试数据库，手工导入开发库的两本书不会自动�
 
 ---
 
-[← 上一章](../02-cli/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-flask/README.md)
+[← 上一章](../02-cli/README.md)　·　[从零学](../../learn/README.md)　·　[专题首页](../../README.md)　·　[按词找练习](../index.md)　·　[本章自测](../quiz.md#quiz-03)　·　[下一章 →](../04-flask/README.md)
