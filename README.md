@@ -6,9 +6,9 @@
 
 **选一条路线**　想先完成 API，可直接做第 4、5 章。想把服务器、网页和数据库连起来，先做第 1、3 章。排查并发库存就对照第 5、6 章的写入边界。
 
-[下载源码与笔记 ZIP](https://github.com/BuiltByChance/backend-engineering-review/archive/refs/heads/main.zip)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/backend-engineering-review/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
+[下载源码与笔记 ZIP](https://github.com/BuiltByChance/backend-engineering-review/archive/refs/heads/main.zip)　·　[首次运行指南](https://github.com/BuiltByChance/web-protocols-review/blob/main/GETTING_STARTED.md)　·　[按词查找](practice/index.md)　·　[闭卷自测](practice/quiz.md)　·　[离线阅读](https://github.com/BuiltByChance/backend-engineering-review/raw/refs/heads/main/workshop.html)　·　[18 个专题总目录](https://github.com/BuiltByChance/web-protocols-review/blob/main/WORKSHOPS.md)
 
-**6 章 · 22 个条目 · 22 道分项练习与对应解法 · 1 项综合验收**
+**6 章 · 22 个条目 · 22 道分项练习与对应解法 · 1 道改错挑战 · 1 项综合验收**
 
 ## 第一次动手
 
@@ -17,6 +17,12 @@
 `python report.py loans.tsv`
 
 **通过条件**　101 共 5 本，102 共 1 本。再用 Perl 交叉核对。
+
+## 改错挑战
+
+**[借阅记录没有写成，库存为什么少了一本](practice/challenge/README.md)**　用 SQL 条件更新与一个事务保证库存和借阅记录共同生效，通过独立连接验证并发结果。
+
+在 `practice/challenge` 中先运行检查，观察失败再改代码。初始版本故意保留问题。Python 3.13。已验证初始实现触发失败，参考实现通过同一套 4 项检查。
 
 ## 从单体站点到可自动验收的图书服务
 
